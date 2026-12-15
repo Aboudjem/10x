@@ -3,224 +3,320 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>10x - nine agent tools, each with proof, from one list</title>
-  <meta name="description" content="Add this list once, then install any of nine Claude Code tools by name. Each plugin lists the commands that prove its claims. sniff, ui-ux-suite, recap-studio, aws-cost-audit, goalify, humanizer, loopify, secure-my-app, contextify. All nine also install into other agents through npx skills add." />
-  <meta property="og:title" content="10x - nine agent tools, each with proof, from one list" />
-  <meta property="og:description" content="Web app bugs, design, security, AWS costs, writing, long jobs, loops, recaps and agent docs. Each tool lists the commands that prove its claims." />
+  <title>10x: pick the agent tool for your task</title>
+  <meta name="description" content="Pick the agent tool for your task: web app bugs, design bugs, security before launch, long one-off jobs, repeating jobs, agent instructions, AI-sounding text, session recaps and AWS costs. Each one shows a real output, a first command and its limits." />
+  <link rel="canonical" href="https://aboudjem.github.io/10x/" />
+  <meta property="og:title" content="10x: pick the agent tool for your task" />
+  <meta property="og:description" content="Nine agent tools grouped by job. Each shows a real output, the command to install it and its limits." />
   <meta property="og:image" content="assets/social-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="color-scheme" content="dark light" />
   <style>
     :root {
-      --ink-900: #080C18;
-      --ink-800: #0D1424;
-      --ink-700: #0E1524;
-      --ink-600: #141C2E;
-      --hairline: #1E2A42;
-      --text-hi: #F2F6FF;
-      --text-mid: #C2CDE4;
-      --text-lo: #93A2BE;
-      --cyan: #00D4FF;
-      --violet: #8E7BFF;
-      --pink: #FF2D78;
-      --radius: 12px;
+      --bg: #0D1424; --bg-deep: #080C18; --card: #0E1524; --code: #0A101D; --line: #1E2A42;
+      --hi: #F2F6FF; --mid: #C2CDE4; --lo: #93A2BE; --accent: #00D4FF; --accent-2: #8E7BFF; --radius: 12px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #F6F8FC; --bg-deep: #EDF1F8; --card: #FFFFFF; --code: #F1F4FA; --line: #D5DCEA;
+        --hi: #0B1222; --mid: #33405A; --lo: #56627A; --accent: #0066A8; --accent-2: #5B45D6;
+      }
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background:
-        radial-gradient(120% 80% at 50% 0%, #101A31 0%, var(--ink-800) 46%, var(--ink-900) 100%)
-        no-repeat fixed;
-      color: var(--text-hi);
-      font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-    a { color: var(--cyan); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
-    header { padding: 56px 0 8px; text-align: center; }
-    header img.logo { width: min(560px, 92%); height: auto; }
-    .tagline { font-size: 1.1rem; color: var(--text-mid); margin: 20px auto 0; max-width: 660px; }
-    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 28px 0 8px; }
-    .btn {
-      display: inline-block; padding: 11px 18px; border-radius: 10px;
-      border: 1px solid var(--hairline); color: var(--text-hi); font-weight: 600;
-    }
-    .btn:hover { border-color: var(--cyan); text-decoration: none; }
-    .btn.primary { background: rgba(0, 212, 255, 0.1); border-color: var(--cyan); color: var(--cyan); }
-    .strip { margin: 40px 0; border: 1px solid var(--hairline); border-radius: var(--radius); overflow: hidden; }
-    .strip img { display: block; width: 100%; height: auto; }
-    section { margin: 44px 0; }
-    h2 { font-size: 1.4rem; margin: 0 0 14px; letter-spacing: -0.01em; }
-    pre {
-      background: var(--ink-700); border: 1px solid var(--hairline); border-radius: 10px;
-      padding: 14px 16px; overflow-x: auto; font-size: 0.9rem; margin: 8px 0;
-    }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .plugin {
-      background: var(--ink-700); border: 1px solid var(--hairline); border-radius: var(--radius);
-      padding: 20px 22px; margin: 18px 0;
-    }
-    .plugin h3 { margin: 0 0 4px; font-size: 1.12rem; }
-    .plugin .lic { color: var(--text-lo); font-size: 0.8rem; font-weight: 400; }
-    .plugin p.desc { margin: 6px 0 12px; color: var(--text-mid); }
-    .plugin .links { margin-top: 10px; font-size: 0.9rem; }
-    .plugin .links a { margin-right: 14px; }
-    footer {
-      color: var(--text-lo); text-align: center; padding: 40px 0 64px; font-size: 0.9rem;
-      border-top: 1px solid var(--hairline); margin-top: 48px;
-    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+    body { margin: 0; background: linear-gradient(var(--bg), var(--bg-deep)) fixed; color: var(--hi);
+      font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    a { color: var(--accent); }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 18px; }
+    .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: var(--card); padding: 8px 12px; z-index: 9; }
+    nav.top { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    nav.top .brand { font-weight: 800; color: var(--hi); text-decoration: none; font-size: 1.1rem; }
+    nav.top ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; font-size: 0.95rem; }
+    header { padding: 36px 0 8px; }
+    h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .lead { color: var(--mid); font-size: 1.08rem; margin: 0 0 8px; max-width: 640px; }
+    .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .jump a { display: inline-block; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--hi); text-decoration: none; background: var(--card); font-size: 0.95rem; }
+    .jump a:hover { border-color: var(--accent); }
+    h2 { font-size: 1.35rem; margin: 40px 0 6px; }
+    .group h3 { font-size: 1.05rem; color: var(--mid); margin: 26px 0 8px; text-transform: none; }
+    details.tool { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin: 10px 0; }
+    details.tool[open] { border-color: var(--accent-2); }
+    summary { cursor: pointer; padding: 14px 16px; list-style: none; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "+"; grid-row: 1 / span 2; color: var(--accent); font-weight: 700; width: 1ch; }
+    details[open] > summary::before { content: "\2212"; }
+    summary .name { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; }
+    summary .job { grid-column: 2; color: var(--mid); }
+    .body { padding: 0 16px 14px 40px; }
+    @media (max-width: 520px) { .body { padding: 0 12px 12px 12px; } }
+    .body p { margin: 8px 0; }
+    .label { font-size: 0.85rem; color: var(--lo); margin: 14px 0 2px !important; font-weight: 600; }
+    pre { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 0.86rem; margin: 4px 0; white-space: pre; }
+    pre.sample { border-style: dashed; }
+    pre.sample, pre.prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
+    code, samp { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .links { font-size: 0.92rem; } .v { color: var(--lo); margin-left: 8px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .note { color: var(--mid); }
+    footer { color: var(--lo); padding: 36px 0 56px; font-size: 0.9rem; border-top: 1px solid var(--line); margin-top: 44px; }
   </style>
 </head>
 <body>
-  <header class="wrap">
-    <img class="logo" src="assets/logo-dark.svg" alt="10x" onerror="this.style.display='none'" />
-    <p class="tagline"><strong>Nine agent tools, each with proof, from one list.</strong><br />Add the list once, then install any tool by its name. Works in Claude Code and more than 70 other agents. 10x only lists plugins. Each one runs with your permissions, so read its repo first.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/Aboudjem/10x">View on GitHub</a>
-      <a class="btn" href="#plugins">See the plugins</a>
-      <a class="btn" href="https://github.com/Aboudjem/10x/blob/main/QUALITY-BAR.md">The 10x bar</a>
-    </div>
-  </header>
+  <a class="skip" href="#choose">Skip to the tool chooser</a>
+  <div class="wrap">
+    <nav class="top" aria-label="Main">
+      <a class="brand" href="./">10x</a>
+      <ul>
+        <li><a href="#choose">Choose a tool</a></li>
+        <li><a href="#kinds">Plugin, skill or MCP?</a></li>
+        <li><a href="#bar">The 10x bar</a></li>
+        <li><a href="https://github.com/Aboudjem/10x">GitHub</a></li>
+      </ul>
+    </nav>
 
-  <main class="wrap">
-    <div class="strip">
-      <img src="assets/hero-banner-dark.svg" alt="10x: nine agent tools, proof for each. Three chips: install by name, proof for each tool, clear limits. The two install commands, and a 3 by 3 grid of the nine tool logos, each with its first benefit." onerror="this.style.display='none'" />
-    </div>
+    <header>
+      <h1>Pick the agent tool for your task.</h1>
+      <p class="lead">Nine free tools for Claude Code and other coding agents. Open one to see what you type, a real output and its limits.</p>
+      <ul class="jump" aria-label="Jump to a job">
+        <li><a href="#check-app">Check my app</a></li>
+        <li><a href="#agent-work">Long or repeating jobs</a></li>
+        <li><a href="#words">Write and explain</a></li>
+        <li><a href="#cost">AWS costs</a></li>
+      </ul>
+    </header>
 
-    <section>
-      <h2>Install</h2>
-      <p><strong>Recommended: the Vercel skills CLI.</strong> <code>npx skills</code> is Vercel&#39;s open installer for agent skills. One command installs one tool for all your projects:</p>
-      <pre><code>npx skills add Aboudjem/sniff -g</code></pre>
-      <p>Works in more than 70 agents: pick yours in the menu (<a href="https://github.com/vercel-labs/skills#supported-agents">supported agents</a>). In a terminal it shows the agent menu. In a script it installs into every agent folder, so add <code>-a &lt;agent&gt;</code> there. Only this project: drop <code>-g</code>. Use the tool&#39;s repo name below, and see its page on <a href="https://skills.sh/aboudjem">skills.sh</a>.</p>
-      <p><strong>Claude Code plugin.</strong> Add the list once, then install by name. For sniff, ui-ux-suite and recap-studio, the plugin also adds the MCP server.</p>
-      <pre><code>claude plugin marketplace add Aboudjem/10x
+    <main id="choose">
+      <h2>What do you need to do?</h2>
+      <!-- CHOOSER:START (generated by scripts/build-site.mjs from site/tools.json) -->
+      <section class="group" id="check-app" aria-labelledby="check-app-h">
+        <h3 id="check-app-h">Check my app before users do</h3>
+        <details class="tool" id="tool-sniff">
+          <summary><span class="name">sniff</span> <span class="job">Find what is broken in a running web app: server errors, dead links, broken forms.</span></summary>
+          <div class="body">
+            <p><strong>Use it when</strong> Your app runs on localhost or staging and you want the bugs a user would hit.</p>
+            <p><strong>Not for</strong> Design rules in source code (use ui-ux-suite) or security holes (use secure-my-app).</p>
+            <p class="label">1. Install (any agent, all your projects)</p>
+            <pre><code>npx skills add Aboudjem/sniff -g</code></pre>
+            <p class="label">or in Claude Code (also adds its MCP server)</p>
+            <pre><code>claude plugin marketplace add Aboudjem/10x
 claude plugin install sniff@10x</code></pre>
-    </section>
-
-    <section id="plugins">
-      <h2>The nine plugins</h2>
-
-      <div class="plugin">
-        <h3>sniff <span class="lic">Apache-2.0</span></h3>
-        <p class="desc">Find what is broken in your running web app before users do. Each page bug comes with the steps to repeat it and a fix.</p>
-        <pre><code>npx skills add Aboudjem/sniff -g
-claude plugin install sniff@10x</code></pre>
-        <div class="links">
-          <a href="https://github.com/Aboudjem/sniff">GitHub</a>
-          <a href="https://www.npmjs.com/package/sniff-qa">npm: sniff-qa</a>
-        </div>
-      </div>
-
-      <div class="plugin">
-        <h3>ui-ux-suite <span class="lic">MIT</span></h3>
-        <p class="desc">Finds the design bugs in your CSS, JSX, HTML and Tailwind. Each one gets its file, line, measured value and exact fix. WCAG 2.2 contrast.</p>
-        <pre><code>npx skills add Aboudjem/ui-ux-suite -g
+            <p class="label">2. Ask your agent</p>
+            <pre class="prompt"><code>Find what is broken on http://localhost:3000</code></pre>
+            <p class="label">3. What you get (excerpt of a real run, from the README)</p>
+            <pre class="sample"><samp>VERDICT  FAIL: 26 findings (1 critical, 13 high, 11 medium, 1 low)
+Fix these first:
+  1. Page returns HTTP 500 on /crash  [critical]
+  2. Page returns HTTP 404 on /dead  [high]</samp></pre>
+            <p><strong>Limit</strong> Needs a running app. The first walk downloads a browser engine and Chromium once (about 440 MB).</p>
+            <p class="links"><a href="https://github.com/Aboudjem/sniff#readme">README and full limits</a> <span class="v">v0.9.5, Apache-2.0</span></p>
+          </div>
+        </details>
+        <details class="tool" id="tool-ui-ux-suite">
+          <summary><span class="name">ui-ux-suite</span> <span class="job">Find design bugs in CSS, JSX, HTML and Tailwind, each with its file, line and exact fix.</span></summary>
+          <div class="body">
+            <p><strong>Use it when</strong> You want contrast, focus, spacing and layout problems found in the source before review.</p>
+            <p><strong>Not for</strong> Bugs that only show when the app runs (use sniff).</p>
+            <p class="label">1. Install (any agent, all your projects)</p>
+            <pre><code>npx skills add Aboudjem/ui-ux-suite -g</code></pre>
+            <p class="label">or in Claude Code (also adds its MCP server)</p>
+            <pre><code>claude plugin marketplace add Aboudjem/10x
 claude plugin install ui-ux-suite@10x</code></pre>
-        <div class="links">
-          <a href="https://github.com/Aboudjem/ui-ux-suite">GitHub</a>
-          <a href="https://www.npmjs.com/package/ui-ux-suite">npm: ui-ux-suite</a>
-        </div>
-      </div>
-
-      <div class="plugin">
-        <h3>recap-studio <span class="lic">MIT</span></h3>
-        <p class="desc">Understand what was done: one HTML page from your git session or a topic. Double-click to open. Works offline, no JavaScript.</p>
-        <pre><code>npx skills add Aboudjem/recap-studio -g
-claude plugin install recap-studio@10x</code></pre>
-        <div class="links">
-          <a href="https://github.com/Aboudjem/recap-studio">GitHub</a>
-          <a href="https://github.com/Aboudjem/recap-studio/blob/main/docs/architecture.md">Architecture</a>
-        </div>
-      </div>
-
-      <div class="plugin">
-        <h3>aws-cost-audit <span class="lic">MIT</span></h3>
-        <p class="desc">Ranks what to cut on your AWS bill, three cuts first. Each cut is priced from AWS at run time; a priced finding without its lookup record is rejected. Dry-run by default: a change needs <code>--apply</code>, then your typed yes. <code>--yes</code> skips that question.</p>
-        <pre><code>npx skills add Aboudjem/aws-cost-audit-skill -g
-claude plugin install aws-cost-audit@10x</code></pre>
-        <div class="links">
-          <a href="https://github.com/Aboudjem/aws-cost-audit-skill">GitHub</a>
-        </div>
-      </div>
-
-      <div class="plugin">
-        <h3>goalify <span class="lic">MIT</span></h3>
-        <p class="desc">Give your agent a big job once. It asks every question first, saves the plan to a file, and re-runs your tests as proof. Works in any agent that reads skills.</p>
-        <pre><code>npx skills add Aboudjem/goalify -g
-claude plugin install goalify@10x</code></pre>
-        <div class="links">
-          <a href="https://goalify-kappa.vercel.app">Website</a>
-          <a href="https://github.com/Aboudjem/goalify">GitHub</a>
-        </div>
-      </div>
-
-      <div class="plugin">
-        <h3>humanizer <span class="lic">MIT</span></h3>
-        <p class="desc">See which words make a draft sound like AI, then rewrite it in one of five voices. Optional 0 to 100 score. No network calls of its own.</p>
-        <pre><code>npx skills add Aboudjem/humanizer-skill -g
-claude plugin install humanizer@10x</code></pre>
-        <div class="links">
-          <a href="https://github.com/Aboudjem/humanizer-skill">GitHub</a>
-        </div>
-      </div>
-
-      <div class="plugin">
-        <h3>loopify <span class="lic">MIT</span></h3>
-        <p class="desc">Check a repeating Claude Code job in one line: OK, NEEDS YOU or STALE. loopify writes the brief and the /loop line, stop rule included.</p>
-        <pre><code>npx skills add Aboudjem/loopify -g
-claude plugin install loopify@10x</code></pre>
-        <div class="links">
-          <a href="https://github.com/Aboudjem/loopify">GitHub</a>
-        </div>
-      </div>
-
-      <div class="plugin">
-        <h3>secure-my-app <span class="lic">MIT</span></h3>
-        <p class="desc">65 security checks for your app before launch. Each hole comes with its proof, and a fix counts only when its VERIFY output changes.</p>
-        <pre><code>npx skills add Aboudjem/secure-my-app -g
+            <p class="label">2. Ask your agent</p>
+            <pre class="prompt"><code>Audit the design of this project</code></pre>
+            <p class="label">3. What you get (excerpt of a real run, from the README)</p>
+            <pre class="sample"><samp>1. 9 .swatch* color variants fail WCAG AA contrast (worst 1.75:1)
+   at src/styles.css:118
+2. No visible keyboard focus indicator anywhere at src/styles.css:22</samp></pre>
+            <p><strong>Limit</strong> It reads source, not pixels. A style set at runtime by JavaScript is missed without deep mode.</p>
+            <p class="links"><a href="https://github.com/Aboudjem/ui-ux-suite#readme">README and full limits</a> <span class="v">v0.7.3, MIT</span></p>
+          </div>
+        </details>
+        <details class="tool" id="tool-secure-my-app">
+          <summary><span class="name">secure-my-app</span> <span class="job">Check your own app for security holes before launch, with the proof behind each one.</span></summary>
+          <div class="body">
+            <p><strong>Use it when</strong> You are about to launch and want the worst holes first, with a check that proves each fix.</p>
+            <p><strong>Not for</strong> A paid penetration test, a compliance audit, or a system you do not own.</p>
+            <p class="label">1. Install (any agent, all your projects)</p>
+            <pre><code>npx skills add Aboudjem/secure-my-app -g</code></pre>
+            <p class="label">or in Claude Code</p>
+            <pre><code>claude plugin marketplace add Aboudjem/10x
 claude plugin install secure-my-app@10x</code></pre>
-        <div class="links">
-          <a href="https://github.com/Aboudjem/secure-my-app">GitHub</a>
-        </div>
-      </div>
-
-      <div class="plugin" style="border-color: #E879DF;">
-        <h3>contextify <span class="lic">MIT</span></h3>
-        <p class="desc">Know when your agent instructions point at something gone. One AGENTS.md for all your agents and a local check that costs no tokens.</p>
-        <pre><code>npx skills add Aboudjem/contextify -g
+            <p class="label">2. Ask your agent</p>
+            <pre class="prompt"><code>Is my app safe to launch?</code></pre>
+            <p class="label">3. What you get (excerpt of a real run, from the README)</p>
+            <pre class="sample"><samp>VERDICT: DO NOT LAUNCH
+DO FIRST
+1. K3  Replace the session secret committed in server.js
+2. D3  Replace SHA-256 password hashing with a real password hash</samp></pre>
+            <p><strong>Limit</strong> It sees your repository, not your cloud settings. Without a URL you own, most access checks stay UNPROVEN.</p>
+            <p class="links"><a href="https://github.com/Aboudjem/secure-my-app#readme">README and full limits</a> <span class="v">v0.3.2, MIT</span></p>
+          </div>
+        </details>
+      </section>
+      <section class="group" id="agent-work" aria-labelledby="agent-work-h">
+        <h3 id="agent-work-h">Run long or repeating agent work</h3>
+        <details class="tool" id="tool-goalify">
+          <summary><span class="name">goalify</span> <span class="job">Hand an agent one big job: it asks its questions first, saves a brief, and re-runs your tests as proof.</span></summary>
+          <div class="body">
+            <p><strong>Use it when</strong> The job takes hours, runs once, and you want proof it is done rather than a promise.</p>
+            <p><strong>Not for</strong> A job that repeats on a schedule (use loopify).</p>
+            <p class="label">1. Install (any agent, all your projects)</p>
+            <pre><code>npx skills add Aboudjem/goalify -g</code></pre>
+            <p class="label">or in Claude Code</p>
+            <pre><code>claude plugin marketplace add Aboudjem/10x
+claude plugin install goalify@10x</code></pre>
+            <p class="label">2. Ask your agent</p>
+            <pre class="prompt"><code>/goalify migrate the API tests to node:test</code></pre>
+            <p class="label">3. What you get (excerpt of a real run, from the README)</p>
+            <pre class="sample"><samp>VERDICT: VERIFIED (2/2 checks passed)
+  1. PASS (exit 0) python3 -m unittest -q test_slugify
+  2. PASS (printed nothing, as expected) grep -n &quot;TODO&quot; slugify.py</samp></pre>
+            <p><strong>Limit</strong> goalify writes the brief and the condition. It never does the job itself.</p>
+            <p class="links"><a href="https://github.com/Aboudjem/goalify#readme">README and full limits</a> <span class="v">v3.1.4, MIT</span></p>
+          </div>
+        </details>
+        <details class="tool" id="tool-loopify">
+          <summary><span class="name">loopify</span> <span class="job">Set up a job that repeats on a schedule, with a stop rule, and check it in one line.</span></summary>
+          <div class="body">
+            <p><strong>Use it when</strong> The same job should run every few minutes or hours until a stop rule says it is done.</p>
+            <p><strong>Not for</strong> A one-off job, however big (use goalify).</p>
+            <p class="label">1. Install (any agent, all your projects)</p>
+            <pre><code>npx skills add Aboudjem/loopify -g</code></pre>
+            <p class="label">or in Claude Code</p>
+            <pre><code>claude plugin marketplace add Aboudjem/10x
+claude plugin install loopify@10x</code></pre>
+            <p class="label">2. Ask your agent</p>
+            <pre class="prompt"><code>/loopify triage new issues every hour until the queue is empty</code></pre>
+            <p class="label">3. What you get (excerpt of a real run, from the README)</p>
+            <pre class="sample"><samp>STATUS: NEEDS YOU · tick 7/30 · last tick 2026-09-01T09:40 · 2 queued
+Do next:
+1. QUEUE.md, tick 4: Post the drafted reply on PR #412</samp></pre>
+            <p><strong>Limit</strong> The loop lives in the session you paste it into. Every loop ends after 7 days (a Claude Code limit).</p>
+            <p class="links"><a href="https://github.com/Aboudjem/loopify#readme">README and full limits</a> <span class="v">v1.2.4, MIT</span></p>
+          </div>
+        </details>
+        <details class="tool" id="tool-contextify">
+          <summary><span class="name">contextify</span> <span class="job">Keep one AGENTS.md for all your agents and flag lines that point at files or commands that are gone.</span></summary>
+          <div class="body">
+            <p><strong>Use it when</strong> Your agent instructions may name a script, path or make target that no longer exists.</p>
+            <p><strong>Not for</strong> Writing your instructions for you, or proving they help.</p>
+            <p class="label">1. Install (any agent, all your projects)</p>
+            <pre><code>npx skills add Aboudjem/contextify -g</code></pre>
+            <p class="label">or in Claude Code</p>
+            <pre><code>claude plugin marketplace add Aboudjem/10x
 claude plugin install contextify@10x</code></pre>
-        <p class="links"><a href="https://github.com/Aboudjem/contextify">GitHub</a></p>
-      </div>
-    </section>
+            <p class="label">2. Ask your agent</p>
+            <pre class="prompt"><code>/contextify:contextify check</code></pre>
+            <p class="label">3. What you get (excerpt of a real run, from the README)</p>
+            <pre class="sample"><samp>contextify: drift
+Stale      AGENTS.md:6 references make test-health
+1. Run /contextify:contextify update to fix AGENTS.md:6</samp></pre>
+            <p><strong>Limit</strong> It finds the command, it does not run it. Lines it cannot resolve are labelled unverified.</p>
+            <p class="links"><a href="https://github.com/Aboudjem/contextify#readme">README and full limits</a> <span class="v">v0.3.4, MIT</span></p>
+          </div>
+        </details>
+      </section>
+      <section class="group" id="words" aria-labelledby="words-h">
+        <h3 id="words-h">Write and explain</h3>
+        <details class="tool" id="tool-humanizer">
+          <summary><span class="name">humanizer</span> <span class="job">See which words make a draft sound AI-written and rewrite it in one of five voices.</span></summary>
+          <div class="body">
+            <p><strong>Use it when</strong> A post, README or email reads like a chatbot and you want it to sound like you.</p>
+            <p><strong>Not for</strong> Proving who wrote a text, or passing an AI detector.</p>
+            <p class="label">1. Install (any agent, all your projects)</p>
+            <pre><code>npx skills add Aboudjem/humanizer-skill -g</code></pre>
+            <p class="label">or in Claude Code</p>
+            <pre><code>claude plugin marketplace add Aboudjem/10x
+claude plugin install humanizer@10x</code></pre>
+            <p class="label">2. Ask your agent</p>
+            <pre class="prompt"><code>Humanize this paragraph: &lt;paste text&gt;</code></pre>
+            <p class="label">3. What you get (excerpt of a real run, from the README)</p>
+            <pre class="sample"><samp>Before   57/100  Mixed
+After     6/100  Pristine
+Fact check: OK. All 7 fact(s) in the original survive the rewrite.</samp></pre>
+            <p><strong>Limit</strong> The score reads four text signals and is built for English. It is not a detector.</p>
+            <p class="links"><a href="https://github.com/Aboudjem/humanizer-skill#readme">README and full limits</a> <span class="v">v0.8.4, MIT</span></p>
+          </div>
+        </details>
+        <details class="tool" id="tool-recap-studio">
+          <summary><span class="name">recap-studio</span> <span class="job">Turn a coding session or a topic into one HTML page that opens offline with a double-click.</span></summary>
+          <div class="body">
+            <p><strong>Use it when</strong> You want to understand or share what changed in a session, or learn a topic on one page.</p>
+            <p><strong>Not for</strong> Research on its own: the CLI renders the content your agent gives it.</p>
+            <p class="label">1. Install (any agent, all your projects)</p>
+            <pre><code>npx skills add Aboudjem/recap-studio -g</code></pre>
+            <p class="label">or in Claude Code (also adds its MCP server)</p>
+            <pre><code>claude plugin marketplace add Aboudjem/10x
+claude plugin install recap-studio@10x</code></pre>
+            <p class="label">2. Ask your agent</p>
+            <pre class="prompt"><code>/recap session</code></pre>
+            <p class="label">3. What you get (excerpt of a real run, from the README)</p>
+            <pre class="sample"><samp>Verdict: PASS. Wrote /tmp/try/recap-latest-ai-models.html
+Page: 49.8 KB, 0 script tags, all CSS inlined. Score: 9.7/10, 0 blocker(s).</samp></pre>
+            <p><strong>Limit</strong> The score checks shape, not truth. Read the sources before you share a page.</p>
+            <p class="links"><a href="https://github.com/Aboudjem/recap-studio#readme">README and full limits</a> <span class="v">v0.6.4, MIT</span></p>
+          </div>
+        </details>
+      </section>
+      <section class="group" id="cost" aria-labelledby="cost-h">
+        <h3 id="cost-h">Spend less on AWS</h3>
+        <details class="tool" id="tool-aws-cost-audit">
+          <summary><span class="name">aws-cost-audit</span> <span class="job">Rank what to cut on your AWS bill, three cuts first, each price looked up from AWS.</span></summary>
+          <div class="body">
+            <p><strong>Use it when</strong> The bill grew and you want a safe, read-only list of cuts before you change anything.</p>
+            <p><strong>Not for</strong> Changing resources for you. It runs read-only by default.</p>
+            <p class="label">1. Install (any agent, all your projects)</p>
+            <pre><code>npx skills add Aboudjem/aws-cost-audit-skill -g</code></pre>
+            <p class="label">or in Claude Code</p>
+            <pre><code>claude plugin marketplace add Aboudjem/10x
+claude plugin install aws-cost-audit@10x</code></pre>
+            <p class="label">2. Ask your agent</p>
+            <pre class="prompt"><code>Audit my AWS bill and tell me what to cut</code></pre>
+            <p class="label">3. What you get (excerpt of a real run, from the README)</p>
+            <pre class="sample"><samp>VERDICT: save $242/mo now, safely. Up to $1,777/mo with sign-offs.
+Do these three first:
+1. OPTIMIZE 9 log groups that never expire: saves $84/mo</samp></pre>
+            <p><strong>Limit</strong> Needs the AWS CLI v2, bash and jq, and Cost Explorer turned on (data can take 24 hours).</p>
+            <p class="links"><a href="https://github.com/Aboudjem/aws-cost-audit-skill#readme">README and full limits</a> <span class="v">v0.4.5, MIT</span></p>
+          </div>
+        </details>
+      </section>
+      <!-- CHOOSER:END -->
 
-    <section>
-      <h2>Works in more than 70 agents</h2>
-      <div class="strip">
-        <img src="assets/editors-strip.svg" alt="Works in Claude Code, Cursor, VS Code, Codex, Gemini, Windsurf and Continue, and more through the skills CLI. Three plugins also run as MCP servers." onerror="this.style.display='none'" />
-      </div>
-      <p>Every plugin here ships as skills, which are Markdown files your agent reads. That is why all nine
-      install outside Claude Code through <code>npx skills add</code>. Three also run as a standalone MCP server,
-      the protocol an editor speaks to reach an outside tool: sniff and ui-ux-suite straight from npm,
-      recap-studio straight from GitHub. The other six ship no MCP server. Per-editor snippets
-      live in each repo's <code>docs/editors.md</code>.</p>
-    </section>
+      <h2>Which one?</h2>
+      <table aria-label="Close pairs and how to choose">
+        <thead><tr><th scope="col">If your task is</th><th scope="col">Use</th></tr></thead>
+        <tbody>
+          <tr><td>A bug a user hits in the running app</td><td>sniff</td></tr>
+          <tr><td>A design rule broken in the source code</td><td>ui-ux-suite</td></tr>
+          <tr><td>A hole an attacker could use</td><td>secure-my-app</td></tr>
+          <tr><td>One big job that runs once</td><td>goalify</td></tr>
+          <tr><td>A job that repeats on a schedule</td><td>loopify</td></tr>
+        </tbody>
+      </table>
 
-    <section>
-      <h2>The 10x bar</h2>
-      <p>Every plugin here is held to an explicit eight-point quality bar: no dependency it does not need, a
-      one-command install with no signup, CI that asserts behaviour, an install path outside Claude Code,
-      a release this quarter, and no telemetry. ui-ux-suite and the six skills ship no runtime dependency;
-      recap-studio's packages pull zod, its web app Next and React; sniff depends on <code>zod</code> only
-      and downloads its browser engine and Chromium on first use (about 440 MB). If a plugin stops passing, it gets removed.
-      The full checklist, with the roster and the verification runs behind it, is in
-      <a href="https://github.com/Aboudjem/10x/blob/main/QUALITY-BAR.md">QUALITY-BAR.md</a>.</p>
-    </section>
-  </main>
+      <h2 id="kinds">Plugin, skill or MCP?</h2>
+      <p class="note">You do not need to know. Both install commands above work. If you are curious:</p>
+      <ul class="note">
+        <li><strong>Skill</strong>: a Markdown file of instructions your agent reads. All nine ship as skills, so <code>npx skills add</code> works in more than 70 agents.</li>
+        <li><strong>Plugin</strong>: the Claude Code package that bundles the skills. <code>claude plugin install</code> sets it up.</li>
+        <li><strong>MCP server</strong>: a small program an editor talks to for real tools. sniff, ui-ux-suite and recap-studio also run as one. See each repo's <code>docs/editors.md</code>.</li>
+      </ul>
+      <p class="note">Every tool runs with your agent's permissions. Read its README before you install it. Update or remove: <code>claude plugin update &lt;name&gt;@10x</code>, <code>claude plugin uninstall &lt;name&gt;@10x</code>, or <code>npx skills remove &lt;name&gt; -g</code>.</p>
 
-  <footer class="wrap">
-    Built by <a href="https://github.com/Aboudjem">Adam Boudjemaa</a>. MIT License. No telemetry, no data collection.
-    <br />
-    <a href="https://github.com/Aboudjem/10x">github.com/Aboudjem/10x</a>
-  </footer>
+      <h2 id="bar">The 10x bar</h2>
+      <p class="note">Each tool is listed only while it passes an eight-point checklist: a one-command install with no signup, tests in CI that check behaviour, an install path outside Claude Code, a recent release and no telemetry. sniff downloads a browser engine on first use. The checklist and the runs behind it are in <a href="https://github.com/Aboudjem/10x/blob/main/QUALITY-BAR.md">QUALITY-BAR.md</a>.</p>
+      <p class="note">Found one useful? A <a href="https://github.com/Aboudjem/10x">star on GitHub</a> helps other people find it.</p>
+    </main>
+
+    <footer>
+      Built by <a href="https://github.com/Aboudjem">Adam Boudjemaa</a>. MIT License. This page has no scripts, no tracking and no cookies.
+      All tools by the same author: <a href="https://adam-boudjemaa.com/tools">adam-boudjemaa.com/tools</a>.
+    </footer>
+  </div>
 </body>
 </html>

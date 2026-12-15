@@ -1,0 +1,100 @@
+{
+  "groups": [
+    { "id": "check-app", "title": "Check my app before users do", "tools": ["sniff", "ui-ux-suite", "secure-my-app"] },
+    { "id": "agent-work", "title": "Run long or repeating agent work", "tools": ["goalify", "loopify", "contextify"] },
+    { "id": "words", "title": "Write and explain", "tools": ["humanizer", "recap-studio"] },
+    { "id": "cost", "title": "Spend less on AWS", "tools": ["aws-cost-audit"] }
+  ],
+  "tools": {
+    "sniff": {
+      "repo": "sniff",
+      "job": "Find what is broken in a running web app: server errors, dead links, broken forms.",
+      "when": "Your app runs on localhost or staging and you want the bugs a user would hit.",
+      "not_for": "Design rules in source code (use ui-ux-suite) or security holes (use secure-my-app).",
+      "prompt": "Find what is broken on http://localhost:3000",
+      "output": "VERDICT  FAIL: 26 findings (1 critical, 13 high, 11 medium, 1 low)\nFix these first:\n  1. Page returns HTTP 500 on /crash  [critical]\n  2. Page returns HTTP 404 on /dead  [high]",
+      "limit": "Needs a running app. The first walk downloads a browser engine and Chromium once (about 440 MB).",
+      "mcp": true
+    },
+    "ui-ux-suite": {
+      "repo": "ui-ux-suite",
+      "job": "Find design bugs in CSS, JSX, HTML and Tailwind, each with its file, line and exact fix.",
+      "when": "You want contrast, focus, spacing and layout problems found in the source before review.",
+      "not_for": "Bugs that only show when the app runs (use sniff).",
+      "prompt": "Audit the design of this project",
+      "output": "1. 9 .swatch* color variants fail WCAG AA contrast (worst 1.75:1)\n   at src/styles.css:118\n2. No visible keyboard focus indicator anywhere at src/styles.css:22",
+      "limit": "It reads source, not pixels. A style set at runtime by JavaScript is missed without deep mode.",
+      "mcp": true
+    },
+    "secure-my-app": {
+      "repo": "secure-my-app",
+      "job": "Check your own app for security holes before launch, with the proof behind each one.",
+      "when": "You are about to launch and want the worst holes first, with a check that proves each fix.",
+      "not_for": "A paid penetration test, a compliance audit, or a system you do not own.",
+      "prompt": "Is my app safe to launch?",
+      "output": "VERDICT: DO NOT LAUNCH\nDO FIRST\n1. K3  Replace the session secret committed in server.js\n2. D3  Replace SHA-256 password hashing with a real password hash",
+      "limit": "It sees your repository, not your cloud settings. Without a URL you own, most access checks stay UNPROVEN.",
+      "mcp": false
+    },
+    "goalify": {
+      "repo": "goalify",
+      "job": "Hand an agent one big job: it asks its questions first, saves a brief, and re-runs your tests as proof.",
+      "when": "The job takes hours, runs once, and you want proof it is done rather than a promise.",
+      "not_for": "A job that repeats on a schedule (use loopify).",
+      "prompt": "/goalify migrate the API tests to node:test",
+      "output": "VERDICT: VERIFIED (2/2 checks passed)\n  1. PASS (exit 0) python3 -m unittest -q test_slugify\n  2. PASS (printed nothing, as expected) grep -n \"TODO\" slugify.py",
+      "limit": "goalify writes the brief and the condition. It never does the job itself.",
+      "mcp": false
+    },
+    "loopify": {
+      "repo": "loopify",
+      "job": "Set up a job that repeats on a schedule, with a stop rule, and check it in one line.",
+      "when": "The same job should run every few minutes or hours until a stop rule says it is done.",
+      "not_for": "A one-off job, however big (use goalify).",
+      "prompt": "/loopify triage new issues every hour until the queue is empty",
+      "output": "STATUS: NEEDS YOU · tick 7/30 · last tick 2026-09-01T09:40 · 2 queued\nDo next:\n1. QUEUE.md, tick 4: Post the drafted reply on PR #412",
+      "limit": "The loop lives in the session you paste it into. Every loop ends after 7 days (a Claude Code limit).",
+      "mcp": false
+    },
+    "contextify": {
+      "repo": "contextify",
+      "job": "Keep one AGENTS.md for all your agents and flag lines that point at files or commands that are gone.",
+      "when": "Your agent instructions may name a script, path or make target that no longer exists.",
+      "not_for": "Writing your instructions for you, or proving they help.",
+      "prompt": "/contextify:contextify check",
+      "output": "contextify: drift\nStale      AGENTS.md:6 references make test-health\n1. Run /contextify:contextify update to fix AGENTS.md:6",
+      "limit": "It finds the command, it does not run it. Lines it cannot resolve are labelled unverified.",
+      "mcp": false
+    },
+    "humanizer": {
+      "repo": "humanizer-skill",
+      "job": "See which words make a draft sound AI-written and rewrite it in one of five voices.",
+      "when": "A post, README or email reads like a chatbot and you want it to sound like you.",
+      "not_for": "Proving who wrote a text, or passing an AI detector.",
+      "prompt": "Humanize this paragraph: <paste text>",
+      "output": "Before   57/100  Mixed\nAfter     6/100  Pristine\nFact check: OK. All 7 fact(s) in the original survive the rewrite.",
+      "limit": "The score reads four text signals and is built for English. It is not a detector.",
+      "mcp": false
+    },
+    "recap-studio": {
+      "repo": "recap-studio",
+      "job": "Turn a coding session or a topic into one HTML page that opens offline with a double-click.",
+      "when": "You want to understand or share what changed in a session, or learn a topic on one page.",
+      "not_for": "Research on its own: the CLI renders the content your agent gives it.",
+      "prompt": "/recap session",
+      "output": "Verdict: PASS. Wrote /tmp/try/recap-latest-ai-models.html\nPage: 49.8 KB, 0 script tags, all CSS inlined. Score: 9.7/10, 0 blocker(s).",
+      "limit": "The score checks shape, not truth. Read the sources before you share a page.",
+      "mcp": true
+    },
+    "aws-cost-audit": {
+      "repo": "aws-cost-audit-skill",
+      "job": "Rank what to cut on your AWS bill, three cuts first, each price looked up from AWS.",
+      "when": "The bill grew and you want a safe, read-only list of cuts before you change anything.",
+      "not_for": "Changing resources for you. It runs read-only by default.",
+      "prompt": "Audit my AWS bill and tell me what to cut",
+      "output": "VERDICT: save $242/mo now, safely. Up to $1,777/mo with sign-offs.\nDo these three first:\n1. OPTIMIZE 9 log groups that never expire: saves $84/mo",
+      "limit": "Needs the AWS CLI v2, bash and jq, and Cost Explorer turned on (data can take 24 hours).",
+      "mcp": false
+    }
+  }
+}
