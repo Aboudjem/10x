@@ -70,7 +70,11 @@ function drop(root, rel) {
 }
 function edit(root, rel, fn) {
   const p = join(root, rel);
-  writeFileSync(p, fn(readFileSync(p, "utf8")));
+  const before = readFileSync(p, "utf8");
+  const after = fn(before);
+  // A fixture edit that changes nothing would make a "break" test pass for the wrong reason.
+  if (after === before) throw new Error(`fixture edit of ${rel} changed nothing`);
+  writeFileSync(p, after);
 }
 
 // ---------------------------------------------------------------------------
@@ -584,7 +588,7 @@ const FAILING = {
     ...plugin,
     breakIt: (fx) => {
       edit(fx.dir, "README.md", (t) =>
-        t.replace("| Codex CLI | 2026-11-17 |", "| Codex CLI | should work |"),
+        t.replace(`| Codex CLI | ${TODAY} |`, "| Codex CLI | should work |"),
       );
     },
   },
