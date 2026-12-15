@@ -17,26 +17,53 @@
   <a href="READMEs/fr.md">Français</a>
 </p>
 
-<p align="center"><b>Nine agent tools, each with proof, from one list.</b></p>
+<p align="center"><b>Pick the agent tool for your task.</b> Nine free tools for Claude Code and more than 70 other coding agents.</p>
 
 <p align="center">
-  <a href="#the-plugins">The plugins</a> ·
+  <a href="#pick-a-tool">Pick a tool</a> ·
   <a href="#install">Install</a> ·
-  <a href="#how-it-works">How it works</a> ·
+  <a href="#what-each-one-does">What each one does</a> ·
   <a href="#proof">Proof</a> ·
   <a href="#faq">FAQ</a> ·
   <a href="#limits">Limits</a>
 </p>
 
-Add the list once, then install any tool by its name.
+## Pick a tool
 
-| Install by name | Proof for each tool | Clear limits |
+**Check my app before users do**
+
+| If you want to | Use | First command |
 |:--|:--|:--|
-| `npm run validate` prints `Marketplace has 9 valid plugin(s)`. | Each plugin README has a Proof section with commands you can re-run. | Each plugin README has a Limits section that says what it cannot do. |
+| Find what is broken in a running web app: server errors, dead links, broken forms. | [**sniff**](https://github.com/Aboudjem/sniff) | `npx skills add Aboudjem/sniff -g` |
+| Find design bugs in CSS, JSX, HTML and Tailwind, each with its file, line and exact fix. | [**ui-ux-suite**](https://github.com/Aboudjem/ui-ux-suite) | `npx skills add Aboudjem/ui-ux-suite -g` |
+| Check your own app for security holes before launch, with the proof behind each one. | [**secure-my-app**](https://github.com/Aboudjem/secure-my-app) | `npx skills add Aboudjem/secure-my-app -g` |
 
-**Works with:** Claude Code, and more than 70 other agents through `npx skills`.
-Three tools also run as MCP servers. MCP is the standard way an agent calls a tool.
-No tool is tied to one model: skills are plain Markdown files.
+**Run long or repeating agent work**
+
+| If you want to | Use | First command |
+|:--|:--|:--|
+| Hand an agent one big job: it asks its questions first, saves a brief, and re-runs your tests as proof. | [**goalify**](https://github.com/Aboudjem/goalify) | `npx skills add Aboudjem/goalify -g` |
+| Set up a job that repeats on a schedule, with a stop rule, and check it in one line. | [**loopify**](https://github.com/Aboudjem/loopify) | `npx skills add Aboudjem/loopify -g` |
+| Keep one AGENTS.md for all your agents and flag lines that point at files or commands that are gone. | [**contextify**](https://github.com/Aboudjem/contextify) | `npx skills add Aboudjem/contextify -g` |
+
+**Write and explain**
+
+| If you want to | Use | First command |
+|:--|:--|:--|
+| See which words make a draft sound AI-written and rewrite it in one of five voices. | [**humanizer**](https://github.com/Aboudjem/humanizer-skill) | `npx skills add Aboudjem/humanizer-skill -g` |
+| Turn a coding session or a topic into one HTML page that opens offline with a double-click. | [**recap-studio**](https://github.com/Aboudjem/recap-studio) | `npx skills add Aboudjem/recap-studio -g` |
+
+**Spend less on AWS**
+
+| If you want to | Use | First command |
+|:--|:--|:--|
+| Rank what to cut on your AWS bill, three cuts first, each price looked up from AWS. | [**aws-cost-audit**](https://github.com/Aboudjem/aws-cost-audit-skill) | `npx skills add Aboudjem/aws-cost-audit-skill -g` |
+
+**Close pairs.** A bug a user hits in the running app: sniff. A design rule broken in the source: ui-ux-suite. A hole an attacker could use: secure-my-app. One big job that runs once: goalify. A job that repeats on a schedule: loopify.
+
+The same chooser, with a real output and the limit for each tool, is on the [10x page](https://aboudjem.github.io/10x/).
+
+### First run
 
 ```bash
 # Any agent: install one tool for all your projects
@@ -53,27 +80,7 @@ What the two Claude Code commands print (real run, 2026-11-17):
 ✔ Successfully installed plugin: humanizer@10x (scope: user)
 ```
 
-- **What it is:** a list of nine tools for coding agents.
-- **When to use it:** you have one job, such as finding bugs or cutting AWS costs.
-- **What you get:** one install command per tool, and a README with its proof and limits.
-
-10x only lists plugins. Each one runs with your permissions, so read its repo first.
-
-## The plugins
-
-| | Plugin | One line | Chips |
-|:-:|:--|:--|:--|
-| <img src="https://raw.githubusercontent.com/Aboudjem/sniff/main/.github/assets/logo-mark-animated.svg" width="40" alt=""> | [**sniff**](https://github.com/Aboudjem/sniff) | Catch broken pages in your web app before users do. | Bugs caught before users · Steps to repeat it · Broken merges blocked |
-| <img src="https://raw.githubusercontent.com/Aboudjem/ui-ux-suite/main/.github/assets/logo-mark-animated.svg" width="40" alt=""> | [**ui-ux-suite**](https://github.com/Aboudjem/ui-ux-suite) | Design bugs by line number, each with the exact fix. | Exact line to fix · WCAG rule cited · Fix value given |
-| <img src="https://raw.githubusercontent.com/Aboudjem/recap-studio/main/.github/assets/logo-mark-animated.svg" width="40" alt=""> | [**recap-studio**](https://github.com/Aboudjem/recap-studio) | Understand what changed, in one page you can send. | Understand what was done · One page to send · Checked before you send |
-| <img src="https://raw.githubusercontent.com/Aboudjem/aws-cost-audit-skill/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**aws-cost-audit**](https://github.com/Aboudjem/aws-cost-audit-skill) | Find what to stop paying for on your AWS bill. | Lower AWS bill · Prices checked against AWS · Rollback before any change |
-| <img src="https://raw.githubusercontent.com/Aboudjem/goalify/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**goalify**](https://github.com/Aboudjem/goalify) | Give your agent a big job and get proof back. | Questions asked once · Plan saved to file · Proof it is done |
-| <img src="https://raw.githubusercontent.com/Aboudjem/humanizer-skill/main/.github/assets/logo-mark-animated.svg" width="40" alt=""> | [**humanizer**](https://github.com/Aboudjem/humanizer-skill) | See why your draft sounds like AI, then fix it. | Know which words · Reads more human · Facts kept |
-| <img src="https://raw.githubusercontent.com/Aboudjem/loopify/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**loopify**](https://github.com/Aboudjem/loopify) | Check a repeating agent job in one line. | No babysitting · Fewer stuck ticks · Stops by itself |
-| <img src="https://raw.githubusercontent.com/Aboudjem/secure-my-app/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**secure-my-app**](https://github.com/Aboudjem/secure-my-app) | Find what a stranger can take from your app. | Fixes proven closed · Proof for each hole · No surprise changes |
-| <img src="https://raw.githubusercontent.com/Aboudjem/contextify/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**contextify**](https://github.com/Aboudjem/contextify) | One AGENTS.md for your agents, checked with zero tokens. | Time saved · Context kept · Tokens saved |
-
-Each line and each chip comes from the tool's own README. [What each one does](#what-each-one-does) gives the proof.
+Then ask your agent for the job in your own words, for example `Humanize this paragraph: <paste text>`. Each tool runs with your agent's permissions, so read its README first. 10x only lists the tools; each one lives in its own repo.
 
 ## Install
 
@@ -159,7 +166,7 @@ claude plugin marketplace add Aboudjem/10x
 claude plugin install sniff@10x
 ```
 
-Swap `sniff` for any name in [the plugins](#the-plugins) table.
+Swap `sniff` for any name in the [Pick a tool](#pick-a-tool) tables.
 Claude Code plugins install per user, so they work in all your projects.
 
 ### MCP servers
