@@ -11,8 +11,5 @@
     "fleet:plugins": "node scripts/fleet-check.mjs --group plugins",
     "fleet:rest": "node scripts/fleet-check.mjs --group rest",
     "fleet:all": "node scripts/fleet-check.mjs --group all"
-  },
-  "dependencies": {
-    "playwright": "^1.66.0"
   }
 }

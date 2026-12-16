@@ -39,7 +39,7 @@ test("the page is generated from tools.json and is up to date", () => {
 test("the page needs no script, opens every section by id and has no em dash", () => {
   assert.doesNotMatch(page, /<script/i);
   for (const g of data.groups) assert.match(page, new RegExp(`href="#${g.id}"`));
-  assert.ok(!page.includes("—") && !JSON.stringify(data).includes("—"));
+  assert.ok(!page.includes("\u2014") && !JSON.stringify(data).includes("\u2014"));
   assert.equal((page.match(/<section[^>]*id="check-app"/g) || []).length, 1, "duplicate section");
   assert.match(page, /prefers-reduced-motion/);
   assert.match(page, /prefers-color-scheme: light/);
