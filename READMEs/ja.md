@@ -17,26 +17,55 @@
   <a href="fr.md">Français</a>
 </p>
 
-<p align="center"><b>エージェント用ツール9つ。1つのリストから、それぞれに証拠付き。</b></p>
+<p align="center"><b>作業に合うエージェントツールを選びましょう。</b> Claude Code と、ほかの 70 を超えるコーディングエージェントで使える無料ツール9つ。</p>
 
 <p align="center">
-  <a href="#the-plugins">プラグイン一覧</a> ·
+  <a href="#pick-a-tool">ツールを選ぶ</a> ·
   <a href="#install">インストール</a> ·
-  <a href="#how-it-works">仕組み</a> ·
+  <a href="#what-each-one-does">各プラグインの機能</a> ·
   <a href="#proof">証拠</a> ·
   <a href="#faq">FAQ</a> ·
   <a href="#limits">制限事項</a>
 </p>
 
-リストを一度追加すれば、ツールを名前でインストールできます。
+<a id="pick-a-tool"></a>
 
-| 名前でインストール | ツールごとの証拠 | 明確な制限 |
+## ツールを選ぶ
+
+**ユーザーより先にアプリを確認する**
+
+| やりたいこと | ツール | 最初のコマンド |
 |:--|:--|:--|
-| `npm run validate` は `Marketplace has 9 valid plugin(s)` と表示します。 | 各プラグインの README には Proof の節があり、再実行できるコマンドを載せています。 | 各プラグインの README には Limits の節があり、できないことを書いています。 |
+| 動いている Web アプリの壊れた箇所を見つける: サーバーエラー、リンク切れ、動かないフォーム。 | [**sniff**](https://github.com/Aboudjem/sniff) | `npx skills add Aboudjem/sniff -g` |
+| CSS、JSX、HTML、Tailwind のデザインのバグを見つける。それぞれにファイル、行、正確な修正が付きます。 | [**ui-ux-suite**](https://github.com/Aboudjem/ui-ux-suite) | `npx skills add Aboudjem/ui-ux-suite -g` |
+| 公開前に自分のアプリのセキュリティの穴を調べる。それぞれに裏付けの証拠が付きます。 | [**secure-my-app**](https://github.com/Aboudjem/secure-my-app) | `npx skills add Aboudjem/secure-my-app -g` |
 
-**対応環境:** Claude Code と、`npx skills` 経由の 70 を超えるほかのエージェント。
-3つのツールは MCP サーバーとしても動きます。MCP は、エージェントがツールを呼び出す標準の方法です。
-どのツールも特定のモデルに縛られません。スキルは普通の Markdown ファイルだからです。
+**長い作業や繰り返す作業をエージェントに任せる**
+
+| やりたいこと | ツール | 最初のコマンド |
+|:--|:--|:--|
+| 大きな仕事を1つエージェントに任せる。最初に質問をし、ブリーフを保存し、証拠としてテストを再実行します。 | [**goalify**](https://github.com/Aboudjem/goalify) | `npx skills add Aboudjem/goalify -g` |
+| 決まった間隔で繰り返す仕事を停止ルール付きで設定し、1行で確認する。 | [**loopify**](https://github.com/Aboudjem/loopify) | `npx skills add Aboudjem/loopify -g` |
+| すべてのエージェント用に AGENTS.md を1つにまとめ、もう存在しないファイルやコマンドを指す行に印を付ける。 | [**contextify**](https://github.com/Aboudjem/contextify) | `npx skills add Aboudjem/contextify -g` |
+
+**書く・説明する**
+
+| やりたいこと | ツール | 最初のコマンド |
+|:--|:--|:--|
+| 下書きが AI っぽく聞こえる原因の言葉を知り、5つの文体のどれかで書き直す。 | [**humanizer**](https://github.com/Aboudjem/humanizer-skill) | `npx skills add Aboudjem/humanizer-skill -g` |
+| コーディングセッションやテーマを、ダブルクリックでオフラインでも開ける1枚の HTML ページにする。 | [**recap-studio**](https://github.com/Aboudjem/recap-studio) | `npx skills add Aboudjem/recap-studio -g` |
+
+**AWS の支出を減らす**
+
+| やりたいこと | ツール | 最初のコマンド |
+|:--|:--|:--|
+| AWS の請求で削れるものに順位を付ける。まず3つの削減案を出し、各価格は AWS で調べます。 | [**aws-cost-audit**](https://github.com/Aboudjem/aws-cost-audit-skill) | `npx skills add Aboudjem/aws-cost-audit-skill -g` |
+
+**似ている組み合わせ。** 動いているアプリでユーザーが出会うバグ: sniff。ソースで破られたデザインルール: ui-ux-suite。攻撃者が使える穴: secure-my-app。1回で終わる大きな仕事: goalify。決まった間隔で繰り返す仕事: loopify。
+
+同じ選び方の表は、実際の出力と各ツールの制限付きで [10x のページ](https://aboudjem.github.io/10x/)にもあります。
+
+### 最初の実行
 
 ```bash
 # Any agent: install one tool for all your projects
@@ -53,29 +82,7 @@ Claude Code の2つのコマンドが表示する内容です(実際の実行結
 ✔ Successfully installed plugin: humanizer@10x (scope: user)
 ```
 
-- **何か:** コーディングエージェント用の9つのツールのリストです。
-- **使う場面:** バグ探しや AWS のコスト削減など、やりたい仕事が1つあるとき。
-- **得られるもの:** ツールごとに1つのインストールコマンドと、証拠と制限を載せた README。
-
-10x はプラグインを一覧にするだけです。各プラグインはあなたの権限で動くので、先にそのリポジトリを読んでください。
-
-<a id="the-plugins"></a>
-
-## プラグイン一覧
-
-| | プラグイン | 一言で | チップ |
-|:-:|:--|:--|:--|
-| <img src="https://raw.githubusercontent.com/Aboudjem/sniff/main/.github/assets/logo-mark-animated.svg" width="40" alt=""> | [**sniff**](https://github.com/Aboudjem/sniff) | Web アプリの壊れたページを、ユーザーより先に見つけます。 | ユーザーより先にバグを見つける · 再現手順 · 壊れたマージを止める |
-| <img src="https://raw.githubusercontent.com/Aboudjem/ui-ux-suite/main/.github/assets/logo-mark-animated.svg" width="40" alt=""> | [**ui-ux-suite**](https://github.com/Aboudjem/ui-ux-suite) | デザインの不具合を行番号付きで示し、正確な修正案も出します。 | 直す行を特定 · WCAG ルールを明記 · 修正値を提示 |
-| <img src="https://raw.githubusercontent.com/Aboudjem/recap-studio/main/.github/assets/logo-mark-animated.svg" width="40" alt=""> | [**recap-studio**](https://github.com/Aboudjem/recap-studio) | 何が変わったかを、送れる1ページで理解できます。 | 何をしたか分かる · 送れる1ページ · 送る前に検査 |
-| <img src="https://raw.githubusercontent.com/Aboudjem/aws-cost-audit-skill/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**aws-cost-audit**](https://github.com/Aboudjem/aws-cost-audit-skill) | AWS 請求の中で、支払いをやめるべきものを見つけます。 | AWS 請求が下がる · 価格を AWS で確認 · 変更前にロールバック |
-| <img src="https://raw.githubusercontent.com/Aboudjem/goalify/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**goalify**](https://github.com/Aboudjem/goalify) | エージェントに大きな仕事を任せ、証拠を受け取ります。 | 質問は一度だけ · 計画をファイルに保存 · 完了の証拠 |
-| <img src="https://raw.githubusercontent.com/Aboudjem/humanizer-skill/main/.github/assets/logo-mark-animated.svg" width="40" alt=""> | [**humanizer**](https://github.com/Aboudjem/humanizer-skill) | 下書きが AI っぽく聞こえる理由を知り、直します。 | どの語か分かる · より人間らしい文 · 事実は保つ |
-| <img src="https://raw.githubusercontent.com/Aboudjem/loopify/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**loopify**](https://github.com/Aboudjem/loopify) | 繰り返しのエージェント作業を1行で確認します。 | 子守が要らない · 止まる tick が減る · 自動で止まる |
-| <img src="https://raw.githubusercontent.com/Aboudjem/secure-my-app/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**secure-my-app**](https://github.com/Aboudjem/secure-my-app) | 第三者がアプリから持ち出せるものを見つけます。 | 修正が閉じたと証明 · 穴ごとの証拠 · 不意の変更なし |
-| <img src="https://raw.githubusercontent.com/Aboudjem/contextify/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**contextify**](https://github.com/Aboudjem/contextify) | エージェント共通の AGENTS.md を、トークン0で検査します。 | 時間の節約 · 文脈を保つ · トークンの節約 |
-
-各行と各チップは、そのツール自身の README から取っています。証拠は[各プラグインの機能](#what-each-one-does)にあります。
+次に、やりたい仕事を自分の言葉でエージェントに頼みます。例: `Humanize this paragraph: <paste text>`。各ツールはエージェントの権限で動くので、先にその README を読んでください。10x はツールを一覧にするだけで、各ツールはそれぞれのリポジトリにあります。
 
 <a id="install"></a>
 
@@ -163,7 +170,7 @@ claude plugin marketplace add Aboudjem/10x
 claude plugin install sniff@10x
 ```
 
-`sniff` は[プラグイン一覧](#the-plugins)の表にある任意の名前に置き換えられます。
+`sniff` は[ツールを選ぶ](#pick-a-tool)の表にある任意の名前に置き換えられます。
 Claude Code のプラグインはユーザー単位でインストールされるので、すべてのプロジェクトで使えます。
 
 ### MCP servers

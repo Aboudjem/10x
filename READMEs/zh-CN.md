@@ -17,26 +17,55 @@
   <a href="fr.md">Français</a>
 </p>
 
-<p align="center"><b>九款智能体工具，从一份清单安装，每款都有证明。</b></p>
+<p align="center"><b>为你的任务挑选智能体工具。</b> 九款免费工具，适用于 Claude Code 和 70 多个其他编码智能体。</p>
 
 <p align="center">
-  <a href="#the-plugins">插件</a> ·
+  <a href="#pick-a-tool">选择工具</a> ·
   <a href="#install">安装</a> ·
-  <a href="#how-it-works">工作原理</a> ·
+  <a href="#what-each-one-does">各插件的功能</a> ·
   <a href="#proof">证明</a> ·
   <a href="#faq">常见问题</a> ·
   <a href="#limits">限制</a>
 </p>
 
-把清单添加一次，之后就能按名字安装任意一款工具。
+<a id="pick-a-tool"></a>
 
-| 按名字安装 | 每款工具都有证明 | 限制写得清楚 |
+## 选择工具
+
+**在用户之前检查我的应用**
+
+| 如果你想 | 用 | 第一条命令 |
 |:--|:--|:--|
-| `npm run validate` 会输出 `Marketplace has 9 valid plugin(s)`。 | 每个插件的 README 都有 Proof 一节，里面的命令你可以重新运行。 | 每个插件的 README 都有 Limits 一节，说明它做不到什么。 |
+| 找出正在运行的 Web 应用里坏掉的地方：服务器错误、失效链接、坏掉的表单。 | [**sniff**](https://github.com/Aboudjem/sniff) | `npx skills add Aboudjem/sniff -g` |
+| 找出 CSS、JSX、HTML 和 Tailwind 里的设计 bug，每个都带文件、行号和确切的修法。 | [**ui-ux-suite**](https://github.com/Aboudjem/ui-ux-suite) | `npx skills add Aboudjem/ui-ux-suite -g` |
+| 上线前检查你自己应用的安全漏洞，每个漏洞都附上证明。 | [**secure-my-app**](https://github.com/Aboudjem/secure-my-app) | `npx skills add Aboudjem/secure-my-app -g` |
 
-**适用于：** Claude Code，以及通过 `npx skills` 支持的 70 多个其他智能体。
-其中三款工具还能作为 MCP 服务器运行。MCP 是智能体调用工具的标准方式。
-没有哪款工具绑定某一个模型：技能就是普通的 Markdown 文件。
+**运行长时间或重复的智能体任务**
+
+| 如果你想 | 用 | 第一条命令 |
+|:--|:--|:--|
+| 把一件大任务交给智能体：它先提问，保存一份简报，再重新运行你的测试作为证明。 | [**goalify**](https://github.com/Aboudjem/goalify) | `npx skills add Aboudjem/goalify -g` |
+| 设置一个按计划重复的任务，带停止规则，并用一行查看它。 | [**loopify**](https://github.com/Aboudjem/loopify) | `npx skills add Aboudjem/loopify -g` |
+| 为你所有的智能体只保留一份 AGENTS.md，并标出指向已不存在的文件或命令的行。 | [**contextify**](https://github.com/Aboudjem/contextify) | `npx skills add Aboudjem/contextify -g` |
+
+**写作与讲解**
+
+| 如果你想 | 用 | 第一条命令 |
+|:--|:--|:--|
+| 看出哪些词让草稿听起来像 AI 写的，并用五种语气之一重写。 | [**humanizer**](https://github.com/Aboudjem/humanizer-skill) | `npx skills add Aboudjem/humanizer-skill -g` |
+| 把一次编码会话或一个主题变成一页 HTML，双击即可离线打开。 | [**recap-studio**](https://github.com/Aboudjem/recap-studio) | `npx skills add Aboudjem/recap-studio -g` |
+
+**少花 AWS 的钱**
+
+| 如果你想 | 用 | 第一条命令 |
+|:--|:--|:--|
+| 给 AWS 账单上该砍的项目排序，先给三项，每个价格都从 AWS 查到。 | [**aws-cost-audit**](https://github.com/Aboudjem/aws-cost-audit-skill) | `npx skills add Aboudjem/aws-cost-audit-skill -g` |
+
+**容易混淆的几组。** 用户在运行中的应用里碰到的 bug：sniff。源码里违反的设计规则：ui-ux-suite。攻击者能利用的漏洞：secure-my-app。只跑一次的大任务：goalify。按计划重复的任务：loopify。
+
+同样的选择表，附真实输出和每款工具的限制，在 [10x 页面](https://aboudjem.github.io/10x/)上。
+
+### 首次运行
 
 ```bash
 # Any agent: install one tool for all your projects
@@ -53,29 +82,7 @@ claude plugin install humanizer@10x
 ✔ Successfully installed plugin: humanizer@10x (scope: user)
 ```
 
-- **它是什么：** 一份给编码智能体用的九款工具清单。
-- **什么时候用：** 你有一件具体的事要做，比如找 bug 或削减 AWS 成本。
-- **你能得到什么：** 每款工具一条安装命令，以及一份写明证明和限制的 README。
-
-10x 只列出插件。每个插件都以你的权限运行，所以请先看它的仓库。
-
-<a id="the-plugins"></a>
-
-## 插件
-
-| | 插件 | 一句话 | 亮点 |
-|:-:|:--|:--|:--|
-| <img src="https://raw.githubusercontent.com/Aboudjem/sniff/main/.github/assets/logo-mark-animated.svg" width="40" alt=""> | [**sniff**](https://github.com/Aboudjem/sniff) | 在用户发现之前，抓出你的 Web 应用里坏掉的页面。 | 在用户之前抓到 bug · 复现步骤 · 拦住有问题的合并 |
-| <img src="https://raw.githubusercontent.com/Aboudjem/ui-ux-suite/main/.github/assets/logo-mark-animated.svg" width="40" alt=""> | [**ui-ux-suite**](https://github.com/Aboudjem/ui-ux-suite) | 按行号指出设计问题，每个都附准确的修法。 | 精确到要改的行 · 引用 WCAG 规则 · 给出修复值 |
-| <img src="https://raw.githubusercontent.com/Aboudjem/recap-studio/main/.github/assets/logo-mark-animated.svg" width="40" alt=""> | [**recap-studio**](https://github.com/Aboudjem/recap-studio) | 看懂改了什么，做成一页可以发出去的页面。 | 看懂做了什么 · 一页可发送 · 发送前已检查 |
-| <img src="https://raw.githubusercontent.com/Aboudjem/aws-cost-audit-skill/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**aws-cost-audit**](https://github.com/Aboudjem/aws-cost-audit-skill) | 找出你的 AWS 账单上可以不再付费的部分。 | 更低的 AWS 账单 · 价格对照 AWS 核实 · 改动前先备好回滚 |
-| <img src="https://raw.githubusercontent.com/Aboudjem/goalify/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**goalify**](https://github.com/Aboudjem/goalify) | 给智能体一个大任务，拿回证明。 | 问题只问一次 · 计划存成文件 · 完成有证明 |
-| <img src="https://raw.githubusercontent.com/Aboudjem/humanizer-skill/main/.github/assets/logo-mark-animated.svg" width="40" alt=""> | [**humanizer**](https://github.com/Aboudjem/humanizer-skill) | 看清草稿为何像 AI 写的，再改掉。 | 知道是哪些词 · 读起来更像人写的 · 事实保持不变 |
-| <img src="https://raw.githubusercontent.com/Aboudjem/loopify/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**loopify**](https://github.com/Aboudjem/loopify) | 用一行检查重复运行的智能体任务。 | 不用盯着 · 更少卡住的 tick · 自己会停 |
-| <img src="https://raw.githubusercontent.com/Aboudjem/secure-my-app/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**secure-my-app**](https://github.com/Aboudjem/secure-my-app) | 找出陌生人能从你的应用拿走什么。 | 修复证明已堵上 · 每个漏洞都有证明 · 没有意外改动 |
-| <img src="https://raw.githubusercontent.com/Aboudjem/contextify/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**contextify**](https://github.com/Aboudjem/contextify) | 给你的智能体一份 AGENTS.md，检查不耗 token。 | 节省时间 · 保留上下文 · 节省 token |
-
-每一句话和每个亮点都来自该工具自己的 README。[各插件的功能](#what-each-one-does)给出了证明。
+然后用你自己的话把任务交给智能体，例如 `Humanize this paragraph: <paste text>`。每款工具都以你智能体的权限运行，所以请先读它的 README。10x 只列出工具，每款工具都在自己的仓库里。
 
 <a id="install"></a>
 
@@ -163,7 +170,7 @@ claude plugin marketplace add Aboudjem/10x
 claude plugin install sniff@10x
 ```
 
-把 `sniff` 换成 [插件](#the-plugins) 表中的任意名称。
+把 `sniff` 换成 [选择工具](#pick-a-tool) 表中的任意名称。
 Claude Code 插件按用户安装，所以在你的所有项目里都能用。
 
 ### MCP servers

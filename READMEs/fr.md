@@ -17,26 +17,53 @@
   <b>Français</b>
 </p>
 
-<p align="center"><b>Neuf outils d'agent, chacun avec sa preuve, dans une seule liste.</b></p>
+<p align="center"><b>Choisissez l'outil d'agent qu'il vous faut.</b> Neuf outils gratuits pour Claude Code et plus de 70 autres agents de code.</p>
 
 <p align="center">
-  <a href="#les-plugins">Les plugins</a> ·
+  <a href="#choisir-un-outil">Choisir un outil</a> ·
   <a href="#installation">Installation</a> ·
-  <a href="#fonctionnement">Fonctionnement</a> ·
+  <a href="#ce-que-fait-chaque-outil">Ce que fait chaque outil</a> ·
   <a href="#preuves">Preuves</a> ·
   <a href="#faq">FAQ</a> ·
   <a href="#limites">Limites</a>
 </p>
 
-Ajoutez la liste une fois, puis installez n'importe quel outil par son nom.
+## Choisir un outil
 
-| Installation par nom | Preuve pour chaque outil | Limites claires |
+**Vérifier mon app avant les utilisateurs**
+
+| Si vous voulez | Outil | Première commande |
 |:--|:--|:--|
-| `npm run validate` affiche `Marketplace has 9 valid plugin(s)`. | Le README de chaque plugin a une section Proof avec des commandes que vous pouvez relancer. | Le README de chaque plugin a une section Limits qui dit ce qu'il ne sait pas faire. |
+| Trouver ce qui est cassé dans une app web qui tourne : erreurs serveur, liens morts, formulaires cassés. | [**sniff**](https://github.com/Aboudjem/sniff) | `npx skills add Aboudjem/sniff -g` |
+| Trouver les bugs de design dans le CSS, le JSX, le HTML et Tailwind, chacun avec son fichier, sa ligne et la correction exacte. | [**ui-ux-suite**](https://github.com/Aboudjem/ui-ux-suite) | `npx skills add Aboudjem/ui-ux-suite -g` |
+| Chercher les failles de sécurité de votre propre app avant le lancement, avec la preuve derrière chacune. | [**secure-my-app**](https://github.com/Aboudjem/secure-my-app) | `npx skills add Aboudjem/secure-my-app -g` |
 
-**Fonctionne avec :** Claude Code, et plus de 70 autres agents via `npx skills`.
-Trois outils tournent aussi comme serveurs MCP. MCP est le protocole standard par lequel un agent appelle un outil.
-Aucun outil n'est lié à un seul modèle : les skills sont de simples fichiers Markdown.
+**Lancer un travail d'agent long ou répété**
+
+| Si vous voulez | Outil | Première commande |
+|:--|:--|:--|
+| Confier un gros travail à un agent : il pose ses questions d'abord, enregistre un brief et relance vos tests comme preuve. | [**goalify**](https://github.com/Aboudjem/goalify) | `npx skills add Aboudjem/goalify -g` |
+| Mettre en place une tâche qui se répète selon un horaire, avec une règle d'arrêt, et la vérifier en une ligne. | [**loopify**](https://github.com/Aboudjem/loopify) | `npx skills add Aboudjem/loopify -g` |
+| Garder un seul AGENTS.md pour tous vos agents et signaler les lignes qui pointent vers des fichiers ou des commandes disparus. | [**contextify**](https://github.com/Aboudjem/contextify) | `npx skills add Aboudjem/contextify -g` |
+
+**Écrire et expliquer**
+
+| Si vous voulez | Outil | Première commande |
+|:--|:--|:--|
+| Voir quels mots donnent à un brouillon un air écrit par une IA, et le réécrire dans l'une de cinq voix. | [**humanizer**](https://github.com/Aboudjem/humanizer-skill) | `npx skills add Aboudjem/humanizer-skill -g` |
+| Transformer une session de code ou un sujet en une page HTML qui s'ouvre hors ligne d'un double-clic. | [**recap-studio**](https://github.com/Aboudjem/recap-studio) | `npx skills add Aboudjem/recap-studio -g` |
+
+**Dépenser moins sur AWS**
+
+| Si vous voulez | Outil | Première commande |
+|:--|:--|:--|
+| Classer ce qu'il faut couper sur votre facture AWS, trois coupes d'abord, chaque prix vérifié auprès d'AWS. | [**aws-cost-audit**](https://github.com/Aboudjem/aws-cost-audit-skill) | `npx skills add Aboudjem/aws-cost-audit-skill -g` |
+
+**Paires proches.** Un bug qu'un utilisateur rencontre dans l'app qui tourne : sniff. Une règle de design cassée dans le code source : ui-ux-suite. Une faille qu'un attaquant pourrait utiliser : secure-my-app. Un gros travail qui tourne une fois : goalify. Une tâche qui se répète selon un horaire : loopify.
+
+Le même guide de choix, avec une vraie sortie et la limite de chaque outil, est sur la [page 10x](https://aboudjem.github.io/10x/).
+
+### Premier lancement
 
 ```bash
 # Any agent: install one tool for all your projects
@@ -53,27 +80,7 @@ Ce qu'affichent les deux commandes Claude Code (exécution réelle, 2026-11-17) 
 ✔ Successfully installed plugin: humanizer@10x (scope: user)
 ```
 
-- **Ce que c'est :** une liste de neuf outils pour les agents de code.
-- **Quand l'utiliser :** vous avez une tâche précise, comme trouver des bugs ou réduire vos coûts AWS.
-- **Ce que vous obtenez :** une commande d'installation par outil, et un README avec sa preuve et ses limites.
-
-10x ne fait que lister des plugins. Chacun s'exécute avec vos permissions, donc lisez d'abord son dépôt.
-
-## Les plugins
-
-| | Plugin | En une ligne | Points clés |
-|:-:|:--|:--|:--|
-| <img src="https://raw.githubusercontent.com/Aboudjem/sniff/main/.github/assets/logo-mark-animated.svg" width="40" alt=""> | [**sniff**](https://github.com/Aboudjem/sniff) | Attrapez les pages cassées de votre application web avant vos utilisateurs. | Bugs attrapés avant les utilisateurs · Étapes pour les reproduire · Merges cassés bloqués |
-| <img src="https://raw.githubusercontent.com/Aboudjem/ui-ux-suite/main/.github/assets/logo-mark-animated.svg" width="40" alt=""> | [**ui-ux-suite**](https://github.com/Aboudjem/ui-ux-suite) | Les bugs de design par numéro de ligne, chacun avec la correction exacte. | Ligne exacte à corriger · Règle WCAG citée · Valeur de correction donnée |
-| <img src="https://raw.githubusercontent.com/Aboudjem/recap-studio/main/.github/assets/logo-mark-animated.svg" width="40" alt=""> | [**recap-studio**](https://github.com/Aboudjem/recap-studio) | Comprenez ce qui a changé, dans une page que vous pouvez envoyer. | Comprendre ce qui a été fait · Une page à envoyer · Vérifié avant l'envoi |
-| <img src="https://raw.githubusercontent.com/Aboudjem/aws-cost-audit-skill/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**aws-cost-audit**](https://github.com/Aboudjem/aws-cost-audit-skill) | Trouvez ce que vous pouvez arrêter de payer sur votre facture AWS. | Facture AWS plus basse · Prix vérifiés auprès d'AWS · Retour arrière avant tout changement |
-| <img src="https://raw.githubusercontent.com/Aboudjem/goalify/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**goalify**](https://github.com/Aboudjem/goalify) | Confiez un gros travail à votre agent et recevez une preuve. | Questions posées une fois · Plan enregistré dans un fichier · Preuve que c'est fini |
-| <img src="https://raw.githubusercontent.com/Aboudjem/humanizer-skill/main/.github/assets/logo-mark-animated.svg" width="40" alt=""> | [**humanizer**](https://github.com/Aboudjem/humanizer-skill) | Voyez pourquoi votre brouillon sonne comme une IA, puis corrigez-le. | Savoir quels mots · Se lit plus humain · Faits conservés |
-| <img src="https://raw.githubusercontent.com/Aboudjem/loopify/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**loopify**](https://github.com/Aboudjem/loopify) | Vérifiez une tâche d'agent répétée en une ligne. | Pas de surveillance · Moins de ticks bloqués · S'arrête tout seul |
-| <img src="https://raw.githubusercontent.com/Aboudjem/secure-my-app/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**secure-my-app**](https://github.com/Aboudjem/secure-my-app) | Trouvez ce qu'un inconnu peut prendre à votre application. | Correctifs prouvés fermés · Preuve pour chaque faille · Aucun changement surprise |
-| <img src="https://raw.githubusercontent.com/Aboudjem/contextify/main/assets/logo-mark-animated.svg" width="40" alt=""> | [**contextify**](https://github.com/Aboudjem/contextify) | Un seul AGENTS.md pour vos agents, vérifié avec zéro token. | Temps gagné · Contexte conservé · Tokens économisés |
-
-Chaque ligne et chaque point clé vient du README de l'outil lui-même. [Ce que fait chaque outil](#ce-que-fait-chaque-outil) donne la preuve.
+Ensuite, demandez la tâche à votre agent avec vos propres mots, par exemple `Humanize this paragraph: <paste text>`. Chaque outil s'exécute avec les permissions de votre agent, donc lisez d'abord son README. 10x ne fait que lister les outils ; chacun vit dans son propre dépôt.
 
 ## Installation
 
@@ -159,7 +166,7 @@ claude plugin marketplace add Aboudjem/10x
 claude plugin install sniff@10x
 ```
 
-Remplacez `sniff` par n'importe quel nom du tableau [Les plugins](#les-plugins).
+Remplacez `sniff` par n'importe quel nom des tableaux [Choisir un outil](#choisir-un-outil).
 Les plugins Claude Code s'installent par utilisateur, donc ils marchent dans tous vos projets.
 
 ### MCP servers
