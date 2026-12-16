@@ -50,3 +50,9 @@ test("a broken tools.json fails the build (negative control)", () => {
   delete bad.tools.sniff;
   assert.throws(() => renderChooser(bad, manifest), /sniff is missing/);
 });
+
+test("a version pin change does not make the page stale (the sync bot edits only marketplace.json)", () => {
+  const bumped = structuredClone(manifest);
+  for (const p of bumped.plugins) p.version = "99.0.0";
+  assert.equal(renderChooser(data, bumped), renderChooser(data, manifest));
+});

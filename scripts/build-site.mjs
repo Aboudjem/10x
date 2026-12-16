@@ -36,7 +36,7 @@ export function renderChooser(data, manifest) {
       out.push(`            <p class="label">3. What you get (excerpt of a real run, from the README)</p>`);
       out.push(`            <pre class="sample"><samp>${esc(t.output)}</samp></pre>`);
       out.push(`            <p><strong>Limit</strong> ${esc(t.limit)}</p>`);
-      out.push(`            <p class="links"><a href="https://github.com/Aboudjem/${esc(t.repo)}#readme">README and full limits</a> <span class="v">v${esc(p.version)}, ${esc(p.license || "")}</span></p>`);
+      out.push(`            <p class="links"><a href="https://github.com/Aboudjem/${esc(t.repo)}#readme">README and full limits</a> <span class="v">${esc(p.license || "")}</span></p>`);
       out.push(`          </div>`);
       out.push(`        </details>`);
     }
