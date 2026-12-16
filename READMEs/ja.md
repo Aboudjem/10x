@@ -1,3 +1,5 @@
+<p align="center"><b>作業に合うエージェントツールを選びましょう。</b> Claude Code と、ほかの 70 を超えるコーディングエージェントで使える無料ツール9つ。</p>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../.github/assets/hero-banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../.github/assets/hero-banner-light.svg">
@@ -16,8 +18,6 @@
   <a href="es.md">Español</a> ·
   <a href="fr.md">Français</a>
 </p>
-
-<p align="center"><b>作業に合うエージェントツールを選びましょう。</b> Claude Code と、ほかの 70 を超えるコーディングエージェントで使える無料ツール9つ。</p>
 
 <p align="center">
   <a href="#pick-a-tool">ツールを選ぶ</a> ·

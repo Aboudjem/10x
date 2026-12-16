@@ -1,3 +1,5 @@
+<p align="center"><b>为你的任务挑选智能体工具。</b> 九款免费工具，适用于 Claude Code 和 70 多个其他编码智能体。</p>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../.github/assets/hero-banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../.github/assets/hero-banner-light.svg">
@@ -16,8 +18,6 @@
   <a href="es.md">Español</a> ·
   <a href="fr.md">Français</a>
 </p>
-
-<p align="center"><b>为你的任务挑选智能体工具。</b> 九款免费工具，适用于 Claude Code 和 70 多个其他编码智能体。</p>
 
 <p align="center">
   <a href="#pick-a-tool">选择工具</a> ·

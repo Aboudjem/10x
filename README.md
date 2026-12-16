@@ -1,3 +1,5 @@
+<p align="center"><b>Pick the agent tool for your task.</b> Nine free tools for Claude Code and more than 70 other coding agents.</p>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset=".github/assets/hero-banner-light.svg">
@@ -16,8 +18,6 @@
   <a href="READMEs/es.md">Español</a> ·
   <a href="READMEs/fr.md">Français</a>
 </p>
-
-<p align="center"><b>Pick the agent tool for your task.</b> Nine free tools for Claude Code and more than 70 other coding agents.</p>
 
 <p align="center">
   <a href="#pick-a-tool">Pick a tool</a> ·

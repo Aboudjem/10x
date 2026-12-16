@@ -111,7 +111,7 @@ claude plugin install sniff@10x</code></pre>
 Fix these first:
   1. Page returns HTTP 500 on /crash  [critical]
   2. Page returns HTTP 404 on /dead  [high]</samp></pre>
-            <p><strong>Limit</strong> Needs a running app. The first walk downloads a browser engine and Chromium once (about 440 MB).</p>
+            <p><strong>Limit</strong> Needs a running app. The first run downloads Chromium once (about 440 MB).</p>
             <p class="links"><a href="https://github.com/Aboudjem/sniff#readme">README and full limits</a> <span class="v">Apache-2.0</span></p>
           </div>
         </details>
@@ -131,7 +131,7 @@ claude plugin install ui-ux-suite@10x</code></pre>
             <pre class="sample"><samp>1. 9 .swatch* color variants fail WCAG AA contrast (worst 1.75:1)
    at src/styles.css:118
 2. No visible keyboard focus indicator anywhere at src/styles.css:22</samp></pre>
-            <p><strong>Limit</strong> It reads source, not pixels. A style set at runtime by JavaScript is missed without deep mode.</p>
+            <p><strong>Limit</strong> It reads source, not pixels. A style set at runtime by JavaScript is missed unless you run deep mode (a live browser check through its MCP tool uiux_audit_run).</p>
             <p class="links"><a href="https://github.com/Aboudjem/ui-ux-suite#readme">README and full limits</a> <span class="v">MIT</span></p>
           </div>
         </details>
@@ -152,7 +152,7 @@ claude plugin install secure-my-app@10x</code></pre>
 DO FIRST
 1. K3  Replace the session secret committed in server.js
 2. D3  Replace SHA-256 password hashing with a real password hash</samp></pre>
-            <p><strong>Limit</strong> It sees your repository, not your cloud settings. Without a URL you own, most access checks stay UNPROVEN.</p>
+            <p><strong>Limit</strong> It sees your repository, not your cloud settings. Without a URL you own, most access checks are reported as UNPROVEN (not tested).</p>
             <p class="links"><a href="https://github.com/Aboudjem/secure-my-app#readme">README and full limits</a> <span class="v">MIT</span></p>
           </div>
         </details>
@@ -175,7 +175,7 @@ claude plugin install goalify@10x</code></pre>
             <pre class="sample"><samp>VERDICT: VERIFIED (2/2 checks passed)
   1. PASS (exit 0) python3 -m unittest -q test_slugify
   2. PASS (printed nothing, as expected) grep -n &quot;TODO&quot; slugify.py</samp></pre>
-            <p><strong>Limit</strong> goalify writes the brief and the condition. It never does the job itself.</p>
+            <p><strong>Limit</strong> goalify writes the brief and the condition (the short line you paste into /goal). It never does the job itself.</p>
             <p class="links"><a href="https://github.com/Aboudjem/goalify#readme">README and full limits</a> <span class="v">MIT</span></p>
           </div>
         </details>
@@ -195,7 +195,7 @@ claude plugin install loopify@10x</code></pre>
             <pre class="sample"><samp>STATUS: NEEDS YOU · tick 7/30 · last tick 2026-09-01T09:40 · 2 queued
 Do next:
 1. QUEUE.md, tick 4: Post the drafted reply on PR #412</samp></pre>
-            <p><strong>Limit</strong> The loop lives in the session you paste it into. Every loop ends after 7 days (a Claude Code limit).</p>
+            <p><strong>Limit</strong> The loop lives in the session you paste it into. A tick is one run of the loop. Every loop ends after 7 days (a Claude Code limit).</p>
             <p class="links"><a href="https://github.com/Aboudjem/loopify#readme">README and full limits</a> <span class="v">MIT</span></p>
           </div>
         </details>
@@ -246,7 +246,7 @@ Fact check: OK. All 7 fact(s) in the original survive the rewrite.</samp></pre>
           <summary><span class="name">recap-studio</span> <span class="job">Turn a coding session or a topic into one HTML page that opens offline with a double-click.</span></summary>
           <div class="body">
             <p><strong>Use it when</strong> You want to understand or share what changed in a session, or learn a topic on one page.</p>
-            <p><strong>Not for</strong> Research on its own: the CLI renders the content your agent gives it.</p>
+            <p><strong>Not for</strong> Research. It does not research; it lays out the content your agent gives it.</p>
             <p class="label">1. Install (any agent, all your projects)</p>
             <pre><code>npx skills add Aboudjem/recap-studio -g</code></pre>
             <p class="label">or in Claude Code (also adds its MCP server)</p>
@@ -257,7 +257,7 @@ claude plugin install recap-studio@10x</code></pre>
             <p class="label">3. What you get (excerpt of a real run, from the README)</p>
             <pre class="sample"><samp>Verdict: PASS. Wrote /tmp/try/recap-latest-ai-models.html
 Page: 49.8 KB, 0 script tags, all CSS inlined. Score: 9.7/10, 0 blocker(s).</samp></pre>
-            <p><strong>Limit</strong> The score checks shape, not truth. Read the sources before you share a page.</p>
+            <p><strong>Limit</strong> The score checks shape, not truth. Read the sources before you share a page. The page is one file with no scripts.</p>
             <p class="links"><a href="https://github.com/Aboudjem/recap-studio#readme">README and full limits</a> <span class="v">MIT</span></p>
           </div>
         </details>
@@ -280,7 +280,7 @@ claude plugin install aws-cost-audit@10x</code></pre>
             <pre class="sample"><samp>VERDICT: save $242/mo now, safely. Up to $1,777/mo with sign-offs.
 Do these three first:
 1. OPTIMIZE 9 log groups that never expire: saves $84/mo</samp></pre>
-            <p><strong>Limit</strong> Needs the AWS CLI v2, bash and jq, and Cost Explorer turned on (data can take 24 hours).</p>
+            <p><strong>Limit</strong> Needs the AWS CLI v2, bash and jq, and AWS Cost Explorer (the billing report tool) turned on; its data can take 24 hours.</p>
             <p class="links"><a href="https://github.com/Aboudjem/aws-cost-audit-skill#readme">README and full limits</a> <span class="v">MIT</span></p>
           </div>
         </details>
@@ -309,7 +309,7 @@ Do these three first:
       <p class="note">Every tool runs with your agent's permissions. Read its README before you install it. Update or remove: <code>claude plugin update &lt;name&gt;@10x</code>, <code>claude plugin uninstall &lt;name&gt;@10x</code>, or <code>npx skills remove &lt;name&gt; -g</code>.</p>
 
       <h2 id="bar">The 10x bar</h2>
-      <p class="note">Each tool is listed only while it passes an eight-point checklist: a one-command install with no signup, tests in CI that check behaviour, an install path outside Claude Code, a recent release and no telemetry. sniff downloads a browser engine on first use. The checklist and the runs behind it are in <a href="https://github.com/Aboudjem/10x/blob/main/QUALITY-BAR.md">QUALITY-BAR.md</a>.</p>
+      <p class="note">Each tool is listed only while it passes an eight-point checklist (see QUALITY-BAR.md), including a one-command install with no signup, automated tests that check behaviour on every change, an install path outside Claude Code, a recent release and no telemetry. sniff downloads a browser engine on first use. The checklist and the runs behind it are in <a href="https://github.com/Aboudjem/10x/blob/main/QUALITY-BAR.md">QUALITY-BAR.md</a>.</p>
       <p class="note">Found one useful? A <a href="https://github.com/Aboudjem/10x">star on GitHub</a> helps other people find it.</p>
     </main>
 
