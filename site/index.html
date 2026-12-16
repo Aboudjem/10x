@@ -111,7 +111,7 @@ claude plugin install sniff@10x</code></pre>
 Fix these first:
   1. Page returns HTTP 500 on /crash  [critical]
   2. Page returns HTTP 404 on /dead  [high]</samp></pre>
-            <p><strong>Limit</strong> Needs a running app. The first run downloads Chromium once (about 440 MB).</p>
+            <p><strong>Limit</strong> Needs a running app. The first run downloads its browser engine and Chromium once (about 440 MB).</p>
             <p class="links"><a href="https://github.com/Aboudjem/sniff#readme">README and full limits</a> <span class="v">Apache-2.0</span></p>
           </div>
         </details>
@@ -309,7 +309,7 @@ Do these three first:
       <p class="note">Every tool runs with your agent's permissions. Read its README before you install it. Update or remove: <code>claude plugin update &lt;name&gt;@10x</code>, <code>claude plugin uninstall &lt;name&gt;@10x</code>, or <code>npx skills remove &lt;name&gt; -g</code>.</p>
 
       <h2 id="bar">The 10x bar</h2>
-      <p class="note">Each tool is listed only while it passes an eight-point checklist (see QUALITY-BAR.md), including a one-command install with no signup, automated tests that check behaviour on every change, an install path outside Claude Code, a recent release and no telemetry. sniff downloads a browser engine on first use. The checklist and the runs behind it are in <a href="https://github.com/Aboudjem/10x/blob/main/QUALITY-BAR.md">QUALITY-BAR.md</a>.</p>
+      <p class="note">Each tool is listed only while it passes an eight-point checklist, including a one-command install with no signup, automated tests that check behaviour on every change, an install path outside Claude Code, a recent release and no telemetry. sniff downloads a browser engine on first use. The checklist and the runs behind it are in <a href="https://github.com/Aboudjem/10x/blob/main/QUALITY-BAR.md">QUALITY-BAR.md</a>.</p>
       <p class="note">Found one useful? A <a href="https://github.com/Aboudjem/10x">star on GitHub</a> helps other people find it.</p>
     </main>
 

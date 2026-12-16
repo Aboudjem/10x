@@ -125,15 +125,15 @@ The plugin's README must also document its slash commands, and its MCP tools if 
 
 | # | Plugin | Version | License | Repo |
 | - | ------ | ------- | ------- | ---- |
-| 1 | `sniff`           | 0.9.5 | Apache-2.0 | [`Aboudjem/sniff`](https://github.com/Aboudjem/sniff) |
-| 2 | `ui-ux-suite`     | 0.7.3 | MIT        | [`Aboudjem/ui-ux-suite`](https://github.com/Aboudjem/ui-ux-suite) |
-| 3 | `recap-studio`    | 0.6.4 | MIT        | [`Aboudjem/recap-studio`](https://github.com/Aboudjem/recap-studio) |
-| 4 | `aws-cost-audit`  | 0.4.5 | MIT        | [`Aboudjem/aws-cost-audit-skill`](https://github.com/Aboudjem/aws-cost-audit-skill) |
-| 5 | `goalify`         | 3.1.4 | MIT        | [`Aboudjem/goalify`](https://github.com/Aboudjem/goalify) |
-| 6 | `humanizer`       | 0.8.4 | MIT        | [`Aboudjem/humanizer-skill`](https://github.com/Aboudjem/humanizer-skill) |
-| 7 | `loopify`         | 1.2.4 | MIT        | [`Aboudjem/loopify`](https://github.com/Aboudjem/loopify) |
-| 8 | `secure-my-app`   | 0.3.2 | MIT        | [`Aboudjem/secure-my-app`](https://github.com/Aboudjem/secure-my-app) |
-| 9 | `contextify`      | 0.3.4 | MIT        | [`Aboudjem/contextify`](https://github.com/Aboudjem/contextify) |
+| 1 | `sniff`           | 0.9.6 | Apache-2.0 | [`Aboudjem/sniff`](https://github.com/Aboudjem/sniff) |
+| 2 | `ui-ux-suite`     | 0.7.4 | MIT        | [`Aboudjem/ui-ux-suite`](https://github.com/Aboudjem/ui-ux-suite) |
+| 3 | `recap-studio`    | 0.6.5 | MIT        | [`Aboudjem/recap-studio`](https://github.com/Aboudjem/recap-studio) |
+| 4 | `aws-cost-audit`  | 0.4.6 | MIT        | [`Aboudjem/aws-cost-audit-skill`](https://github.com/Aboudjem/aws-cost-audit-skill) |
+| 5 | `goalify`         | 3.1.5 | MIT        | [`Aboudjem/goalify`](https://github.com/Aboudjem/goalify) |
+| 6 | `humanizer`       | 0.8.5 | MIT        | [`Aboudjem/humanizer-skill`](https://github.com/Aboudjem/humanizer-skill) |
+| 7 | `loopify`         | 1.2.5 | MIT        | [`Aboudjem/loopify`](https://github.com/Aboudjem/loopify) |
+| 8 | `secure-my-app`   | 0.3.3 | MIT        | [`Aboudjem/secure-my-app`](https://github.com/Aboudjem/secure-my-app) |
+| 9 | `contextify`      | 0.3.5 | MIT        | [`Aboudjem/contextify`](https://github.com/Aboudjem/contextify) |
 
 `aws-cost-audit` is a Claude Code **skill** plugin (no MCP server): it meets the bar's zero-bloat,
 one-command-install, real-verification (built test-first; read-only by default; `make test` rejects a priced finding
@@ -159,7 +159,7 @@ and local-only items; the MCP-server and standalone-CLI items do not apply to a 
 `secure-my-app` is also a Claude Code **skill** plugin (no MCP server, no standalone CLI): it meets the
 bar's zero-bloat (pure Markdown, no runtime dependency, no network call of its own), one-command-install
 (`claude plugin install secure-my-app@10x`), no-telemetry, and local-only items; the MCP-server and
-standalone-CLI items do not apply to a skill plugin. Its real-verification item: `make test` prints `79/79`
+standalone-CLI items do not apply to a skill plugin. Its real-verification item: `make test` prints `81/81`
 skill checks, `152/152` manifest checks and `54/54` fixture checks.
 The fixture checks replay the proof behind all 11 sample findings.
 
@@ -174,29 +174,29 @@ workspace packages pull `zod`, Next, React and Mermaid, because it renders pages
 browser cannot be done without a browser. The question this item asks is whether every dependency earns its line, and a
 maintainer answers it in the review, not with a number.
 
-## Verification runs, 2026-11-17
+## Verification runs, 2026-12-16
 
 Each figure comes from the Proof section of the plugin's README at the released commit.
 Run the command in a clone of that repo to re-print it.
 
 | Plugin | Command | Output |
 | --- | --- | --- |
-| sniff | `npm test` | `Tests  603 passed (603)`, 54 test files |
-| ui-ux-suite | `npm test` | 397 tests pass, 0 fail |
-| recap-studio | `npm run test:count` | 113 tests |
-| aws-cost-audit | `make test` | `Results: 167 passed, 0 failed` |
-| goalify | `make test` | `10/10 suites passed`, `460/460 checks passed` |
-| humanizer | `npm test` | `# pass 90`, `# fail 0` |
-| loopify | `make test` | `161/161`, `170/170`, `13/13`, `62/62`, `18/18`, `5/5` |
-| secure-my-app | `make test` | `79/79`, `152/152`, `54/54` |
-| contextify | `make test` | `128/128`, `30/30`, `155/155`, `114/114`, three unittest suites OK |
+| sniff | `npm test` | `Tests  609 passed (609)`, 55 test files |
+| ui-ux-suite | `npm test` | 400 tests pass, 0 fail |
+| recap-studio | `npm run test:count` | 116 tests |
+| aws-cost-audit | `make test` | `Results: 183 passed, 0 failed` |
+| goalify | `make test` | `10/10 suites passed`, `465/465 checks passed` |
+| humanizer | `npm test` | `# pass 92`, `# fail 0` |
+| loopify | `make test` | `161/161`, `170/170`, `13/13`, `68/68`, `18/18` |
+| secure-my-app | `make test` | `81/81`, `152/152`, `54/54` |
+| contextify | `make test` | `150/150`, `30/30`, `155/155`, `114/114`, three unittest suites OK |
 
-Last verified: 2026-11-17.
+Last verified: 2026-12-16.
 
 
 ## Contextify 0.1 verification, 2026-09-17 (historical)
 
-These checks ran in the Contextify repository during the Codex continuation. They are kept as history. The current figures for every plugin are in the 2026-11-17 table above.
+These checks ran in the Contextify repository during the Codex continuation. They are kept as history. The current figures for every plugin are in the 2026-12-16 table above.
 
 | Command | Historical 0.1 output |
 | --- | --- |

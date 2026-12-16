@@ -8,15 +8,15 @@ This repo is a **Claude Code plugin marketplace**, a curated hub, not a tool. It
 
 ## The nine plugins
 
-- **sniff** (0.9.5, Apache-2.0): Find what is broken in your running web app before users do. Each page bug comes with the steps to repeat it and a fix. Dual-mode (plugin or MCP server). Repo: `Aboudjem/sniff`.
-- **ui-ux-suite** (0.7.3, MIT): Finds the design bugs in your CSS, JSX, HTML and Tailwind. Each one gets its file, line, measured value and exact fix. WCAG 2.2 contrast. Dual-mode. Repo: `Aboudjem/ui-ux-suite`.
-- **recap-studio** (0.6.4, MIT): Understand what was done: one HTML page from your git session or a topic. Double-click to open. Works offline, no JavaScript. Dual-mode. Repo: `Aboudjem/recap-studio`.
-- **aws-cost-audit** (0.4.5, MIT): Ranks what to cut on your AWS bill, three cuts first. Each price comes from AWS; the validator rejects a figure with no lookup record. Dry run by default. Skill plugin (no MCP server). Repo: `Aboudjem/aws-cost-audit-skill`.
-- **goalify** (3.1.4, MIT): Give your agent a big job once. It asks every question first, saves the plan to a file, and re-runs your tests as proof. Works in any agent that reads skills. Skill plugin (no MCP server). Repo: `Aboudjem/goalify`.
-- **humanizer** (0.8.4, MIT): See which words make a draft sound like AI, then rewrite it in one of five voices. Optional 0 to 100 score. No network calls of its own. Skill plugin (no MCP server). Repo: `Aboudjem/humanizer-skill`.
-- **loopify** (1.2.4, MIT): Check a repeating Claude Code job in one line: OK, NEEDS YOU or STALE. loopify writes the brief and the /loop line, stop rule included. Skill plugin (no MCP server). Repo: `Aboudjem/loopify`.
-- **secure-my-app** (0.3.2, MIT): 65 security checks for your app before launch. Each hole comes with its proof, and a fix counts only when its VERIFY output changes. Skill plugin (no MCP server). Repo: `Aboudjem/secure-my-app`.
-- **contextify** (0.3.4, MIT): Know when your agent instructions point at something gone. One AGENTS.md for all your agents and a local check that costs no tokens. Skill plugin (no MCP server). Repo: `Aboudjem/contextify`.
+- **sniff** (0.9.6, Apache-2.0): Find what is broken in your running web app before users do. Each page bug comes with the steps to repeat it and a fix. Dual-mode (plugin or MCP server). Repo: `Aboudjem/sniff`.
+- **ui-ux-suite** (0.7.4, MIT): Finds the design bugs in your CSS, JSX, HTML and Tailwind. Each one gets its file, line, measured value and exact fix. WCAG 2.2 contrast. Dual-mode. Repo: `Aboudjem/ui-ux-suite`.
+- **recap-studio** (0.6.5, MIT): Understand what was done: one HTML page from your git session or a topic. Double-click to open. Works offline, no JavaScript. Dual-mode. Repo: `Aboudjem/recap-studio`.
+- **aws-cost-audit** (0.4.6, MIT): Ranks what to cut on your AWS bill, three cuts first. Each price comes from AWS; the validator rejects a figure with no lookup record. Dry run by default. Skill plugin (no MCP server). Repo: `Aboudjem/aws-cost-audit-skill`.
+- **goalify** (3.1.5, MIT): Give your agent a big job once. It asks every question first, saves the plan to a file, and re-runs your tests as proof. Works in any agent that reads skills. Skill plugin (no MCP server). Repo: `Aboudjem/goalify`.
+- **humanizer** (0.8.5, MIT): See which words make a draft sound like AI, then rewrite it in one of five voices. Optional 0 to 100 score. No network calls of its own. Skill plugin (no MCP server). Repo: `Aboudjem/humanizer-skill`.
+- **loopify** (1.2.5, MIT): Check a repeating Claude Code job in one line: OK, NEEDS YOU or STALE. loopify writes the brief and the /loop line, stop rule included. Skill plugin (no MCP server). Repo: `Aboudjem/loopify`.
+- **secure-my-app** (0.3.3, MIT): 65 security checks for your app before launch. Each hole comes with its proof, and a fix counts only when its VERIFY output changes. Skill plugin (no MCP server). Repo: `Aboudjem/secure-my-app`.
+- **contextify** (0.3.5, MIT): Know when your agent instructions point at something gone. One AGENTS.md for all your agents and a local check that costs no tokens. Skill plugin (no MCP server). Repo: `Aboudjem/contextify`.
 
 ## How an agent should install from this marketplace
 

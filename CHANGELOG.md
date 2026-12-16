@@ -4,6 +4,22 @@ All notable changes to this marketplace will be documented in this file.
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-16
+
+Pick a tool by the job you need done. Nine plugin releases listed.
+
+### Changed
+
+- The README and the site open with a task chooser: four groups of jobs, one row per tool with the job, the tool and its first command. A "Close pairs" line separates tools that are easy to confuse (sniff, ui-ux-suite, secure-my-app; goalify, loopify).
+- The site chooser is generated from `site/tools.json` by `scripts/build-site.mjs`. Each card shows when to use the tool, what it is not for, the install commands, a first prompt, a real output excerpt and its limit. It needs no script, works in light and dark, and respects reduced motion.
+- The purpose line comes before the banner. The four translations carry the same chooser.
+- Listed: sniff 0.9.6, ui-ux-suite 0.7.4, recap-studio 0.6.5, aws-cost-audit 0.4.6, goalify 3.1.5, humanizer 0.8.5, loopify 1.2.5, secure-my-app 0.3.3, contextify 0.3.5. Each fixes one first-use or error-recovery problem; see each plugin's changelog.
+- ECOSYSTEM.md, QUALITY-BAR.md, llms.txt, AGENTS.md and CLAUDE.md carry the new versions and test counts re-run on 2026-12-16.
+
+### Fixed
+
+- The I4 fleet-check test edited a row it never built, so it could not fail. The fixture now edits its own row, and fixture edits must change the file.
+
 ## [2.1.5] - 2026-11-17
 
 A clearer first screen, the Vercel skills CLI first, and the nine plugins' final versions.

@@ -13,7 +13,7 @@
       "not_for": "Design rules in source code (use ui-ux-suite) or security holes (use secure-my-app).",
       "prompt": "Find what is broken on http://localhost:3000",
       "output": "VERDICT  FAIL: 26 findings (1 critical, 13 high, 11 medium, 1 low)\nFix these first:\n  1. Page returns HTTP 500 on /crash  [critical]\n  2. Page returns HTTP 404 on /dead  [high]",
-      "limit": "Needs a running app. The first run downloads Chromium once (about 440 MB).",
+      "limit": "Needs a running app. The first run downloads its browser engine and Chromium once (about 440 MB).",
       "mcp": true
     },
     "ui-ux-suite": {
